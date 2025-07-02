@@ -3,9 +3,8 @@ import Papa from 'papaparse';
 import { useDropzone } from 'react-dropzone';
 import { calculateBalances } from './hooks/useBalanceCalculator';
 import { EnrichedItem, Balance, RawCsvRow } from './types';
-import ItemsTable from './components/ItemsTable';
-import BalancesTable from './components/BalancesTable';
-import BalancesChart from './components/BalancesChart';
+import ItemsView from './components/ItemsView';
+import BalanceView from './components/Balance';
 import {
   AppBar,
   Box,
@@ -34,7 +33,9 @@ const theme = createTheme({
 });
 
 const dropzoneStyles = {
-  border: '2px dashed #cccccc',
+  borderWidth: '2px',
+  borderStyle: 'dashed',
+  borderColor: '#cccccc',
   borderRadius: '4px',
   padding: '40px',
   textAlign: 'center',
@@ -150,59 +151,44 @@ function App() {
       <div id="back-to-top-anchor" />
       <Container maxWidth="lg" sx={{ mt: 4, mb: 4 }}>
         <Grid container spacing={3}>
-          {!hasData && (
-            <Grid container xs={12}>
-              <Paper sx={{ p: 2, width: '100%' }}>
-                <Typography variant="h5" gutterBottom>
-                  Upload Your Expense CSV
-                </Typography>
-                <div {...getRootProps({ style: memoizedDropzoneStyles })}>
-                  <input {...getInputProps()} />
-                  <CloudUploadIcon sx={{ fontSize: 48, mb: 2, color: 'primary.main' }} />
-                  {isDragActive ? (
-                    <Typography>Drop the file here ...</Typography>
-                  ) : (
-                    <Typography>Drag 'n' drop a CSV file here, or click to select file</Typography>
-                  )}
-                </div>
-                {isLoading && (
-                  <Box sx={{ display: 'flex', justifyContent: 'center', mt: 2 }}>
-                    <CircularProgress />
-                  </Box>
+          <Grid xs={12}>
+            <Paper sx={{ p: 2, width: '100%' }}>
+              <Typography variant="h5" gutterBottom>
+                Upload Your Expense CSV
+              </Typography>
+              <div {...getRootProps({ style: memoizedDropzoneStyles })}>
+                <input {...getInputProps()} />
+                <CloudUploadIcon sx={{ fontSize: 48, mb: 2, color: 'primary.main' }} />
+                {isDragActive ? (
+                  <Typography>Drop the file here ...</Typography>
+                ) : (
+                  <Typography>Drag 'n' drop a CSV file here, or click to select file</Typography>
                 )}
-                {error && (
-                  <Fade in={!!error}>
-                    <Alert severity="error" sx={{ mt: 2 }}>
-                      {error}
-                    </Alert>
-                  </Fade>
-                )}
-              </Paper>
-            </Grid>
-          )}
-
-          {hasData && (
-            <Fade in={hasData}>
-              <Grid container spacing={3} sx={{p: 2}}>
-                <Grid container xs={12}>
-                  <Paper sx={{ p: 2, display: 'flex', flexDirection: 'column', width: '100%' }}>
-                    <BalancesChart data={balances} />
-                  </Paper>
-                </Grid>
-                <Grid container xs={12} md={5}>
-                  <Paper sx={{ p: 2, display: 'flex', flexDirection: 'column', width: '100%' }}>
-                    <BalancesTable data={balances} />
-                  </Paper>
-                </Grid>
-                <Grid container xs={12} md={7}>
-                  <Paper sx={{ p: 2, display: 'flex', flexDirection: 'column', width: '100%' }}>
-                    <ItemsTable data={enrichedItems} />
-                  </Paper>
-                </Grid>
-              </Grid>
-            </Fade>
-          )}
+              </div>
+              {isLoading && (
+                <Box sx={{ display: 'flex', justifyContent: 'center', mt: 2 }}>
+                  <CircularProgress />
+                </Box>
+              )}
+              {error && (
+                <Fade in={!!error}>
+                  <Alert severity="error" sx={{ mt: 2 }}>
+                    {error}
+                  </Alert>
+                </Fade>
+              )}
+            </Paper>
+          </Grid>
         </Grid>
+
+        {hasData && (
+          <Fade in={hasData}>
+            <div>
+              <BalanceView data={balances} />
+              <ItemsView data={enrichedItems} />
+            </div>
+          </Fade>
+        )}
       </Container>
       <ScrollToTop />
     </ThemeProvider>
