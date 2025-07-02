@@ -2,19 +2,19 @@ item,total_cost,num_splitters,splitters,num_payers,payers,share_each
 SD晚饭+27Fog harbor,210.0,2,"Carl He,Betty He",1,Zac liu,105.0
 Car rental,212.09,5,"Ethan pan,Zac liu,Jack Zhang,Carl He,Betty He",1,Ethan pan,42.418
 Camp SIde,144.48,5,"Ethan pan,Zac liu,Jack Zhang,Carl He,Betty He",1,Ethan pan,28.895999999999997
-SD Hotel,1759.65,4,"Zac liu,Jack Zhang,Carl He,Betty He",3,"Betty He,Carl He,Zac liu",439.9125
-San Jose Hotel,422.0,5,"Betty He,Zac liu,Jack Zhang,Ethan pan,Carl He",3,"Betty He,Carl He,Zac liu",84.4
-SF Hotel,1241.69,5,"Betty He,Zac liu,Jack Zhang,Ethan pan,Carl He",3,"Betty He,Carl He,Zac liu",248.33800000000002
+SD Hotel,1759.65,4,"Zac liu,Jack Zhang,Carl He,Betty He",1,Betty He,439.9125
+San Jose Hotel,422.0,5,"Betty He,Zac liu,Jack Zhang,Ethan pan,Carl He",1,Betty He,84.4
+SF Hotel,1241.69,5,"Betty He,Zac liu,Jack Zhang,Ethan pan,Carl He",1,Betty He,248.33800000000002
 LA Hotel,1689.1,5,"Betty He,Zac liu,Jack Zhang,Ethan pan,Carl He",1,Zac liu,337.82
-Alcatraz Island,338.25,5,"Betty He,Zac liu,Jack Zhang,Ethan pan,Carl He",3,"Betty He,Carl He,Zac liu",67.65
-Fishing cruise,310.5,4,"Betty He,Zac liu,Jack Zhang,Carl He",3,"Betty He,Carl He,Zac liu",77.625
-italian food,125.0,4,"Zac liu,Jack Zhang,Carl He,Betty He",2,"Jack Zhang,Zac liu",31.25
-Mediterranean food,181.0,4,"Carl He,Zac liu,Jack Zhang,Betty He",2,"Jack Zhang,Zac liu",45.25
-外卖➕渔具,216.0,4,"Zac liu,Jack Zhang,Carl He,Betty He",3,"Jack Zhang,Zac liu,Carl He",54.0
-墨西哥菜,150.0,4,"Jack Zhang,Zac liu,Carl He,Betty He",2,"Jack Zhang,Zac liu",37.5
-生蚝饭,220.0,4,"Jack Zhang,Zac liu,Carl He,Betty He",2,"Jack Zhang,Zac liu",55.0
-汉堡queen,183.0,4,"Jack Zhang,Zac liu,Carl He,Betty He",2,"Jack Zhang,Zac liu",45.75
-炸鸡,61.0,4,"Jack Zhang,Zac liu,Carl He,Betty He",2,"Jack Zhang,Zac liu",15.25
+Alcatraz Island,338.25,5,"Betty He,Zac liu,Jack Zhang,Ethan pan,Carl He",1,Betty He,67.65
+Fishing cruise,310.5,4,"Betty He,Zac liu,Jack Zhang,Carl He",1,Betty He,77.625
+italian food,125.0,4,"Zac liu,Jack Zhang,Carl He,Betty He",1,Jack Zhang,31.25
+Mediterranean food,181.0,4,"Carl He,Zac liu,Jack Zhang,Betty He",1,Jack Zhang,45.25
+外卖➕渔具,216.0,4,"Zac liu,Jack Zhang,Carl He,Betty He",1,Jack Zhang,54.0
+墨西哥菜,150.0,4,"Jack Zhang,Zac liu,Carl He,Betty He",1,Jack Zhang,37.5
+生蚝饭,220.0,4,"Jack Zhang,Zac liu,Carl He,Betty He",1,Jack Zhang,55.0
+汉堡queen,183.0,4,"Jack Zhang,Zac liu,Carl He,Betty He",1,Jack Zhang,45.75
+炸鸡,61.0,4,"Jack Zhang,Zac liu,Carl He,Betty He",1,Jack Zhang,15.25
 船,156.0,4,"Zac liu,Jack Zhang,Carl He,Betty He",1,Zac liu,39.0
 Morning glory,141.0,4,"Jack Zhang,Zac liu,Carl He,Betty He",1,Jack Zhang,35.25
 SD Uber,145.4,4,"Zac liu,Jack Zhang,Carl He,Betty He",1,Betty He,36.35

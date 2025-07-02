@@ -47,9 +47,14 @@ def calculate_balances(input_file: str, items_out_file: str, balances_out_file: 
             logger.warning(f"Row {index+2} ('{item_name}'): 'Person' (splitters) is empty. Skipping.")
             continue
         
-        payers = split_people(row["Pay by"]) + split_people(row.get("Paid by", "")) + split_people(row.get("Already paid", ""))
+        all_payers = split_people(row["Pay by"])
+        if len(all_payers) > 1:
+            logger.warning(f"Row {index+2} ('{item_name}'): Multiple people found in 'Pay by'. Only using the first: '{all_payers[0]}'.")
+
+        payers = all_payers[:1] # Take only the first person
+
         if not payers:
-            logger.warning(f"Row {index+2} ('{item_name}'): 'Pay by', 'Paid by', and 'Already paid' (payers) are empty. Skipping.")
+            logger.warning(f"Row {index+2} ('{item_name}'): 'Pay by' (payers) is empty. Skipping.")
             continue
 
         # Debit each splitter
