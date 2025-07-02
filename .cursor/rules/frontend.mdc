@@ -1,0 +1,5 @@
+---
+description: frontend, npm
+alwaysApply: false
+---
+from now on i'll run npm and since it will auto reload your job is to modify code and read browser console output and take screenshots and navigate around. 
