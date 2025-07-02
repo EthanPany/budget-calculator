@@ -29,6 +29,10 @@ def calculate_balances(input_file: str, items_out_file: str, balances_out_file: 
         df["Paid by"] = ""
     df["Paid by"] = df["Paid by"].fillna("")
 
+    if "Already paid" not in df.columns:
+        df["Already paid"] = ""
+    df["Already paid"] = df["Already paid"].fillna("")
+
 
     for index, row in df.iterrows():
         item_name = row["Item"]
@@ -43,9 +47,9 @@ def calculate_balances(input_file: str, items_out_file: str, balances_out_file: 
             logger.warning(f"Row {index+2} ('{item_name}'): 'Person' (splitters) is empty. Skipping.")
             continue
         
-        payers = split_people(row["Pay by"]) + split_people(row.get("Paid by", ""))
+        payers = split_people(row["Pay by"]) + split_people(row.get("Paid by", "")) + split_people(row.get("Already paid", ""))
         if not payers:
-            logger.warning(f"Row {index+2} ('{item_name}'): 'Pay by' and 'Paid by' (payers) are empty. Skipping.")
+            logger.warning(f"Row {index+2} ('{item_name}'): 'Pay by', 'Paid by', and 'Already paid' (payers) are empty. Skipping.")
             continue
 
         # Debit each splitter

@@ -34,11 +34,14 @@ const ItemsTable: React.FC = () => {
   const { data: balances, loading: balancesLoading, error: balancesError } = useCsv<BalanceRow>('balances.csv');
 
   const { columns, rows } = useMemo(() => {
-    if (!balances.length || !items.length) {
+    const validItems = items.filter(i => i && i.item);
+    const validBalances = balances.filter(b => b && b.name);
+
+    if (!validBalances.length || !validItems.length) {
       return { columns: [], rows: [] };
     }
 
-    const costs = items.map(i => Number(i.total_cost));
+    const costs = validItems.map(i => Number(i.total_cost));
     const minCost = Math.min(...costs);
     const maxCost = Math.max(...costs);
 
@@ -46,11 +49,11 @@ const ItemsTable: React.FC = () => {
       .domain([minCost, maxCost])
       .range(['#ffffcc', '#ff4444']);
 
-    const peopleMapping = balances.reduce((acc, b) => ({ ...acc, [normalizeName(b.name)]: b.name }), {} as { [key: string]: string });
+    const peopleMapping = validBalances.reduce((acc, b) => ({ ...acc, [normalizeName(b.name)]: b.name }), {} as { [key: string]: string });
     const people = Object.values(peopleMapping);
     const runningBalances: { [key: string]: number } = people.reduce((acc, person) => ({ ...acc, [normalizeName(person)]: 0 }), {});
 
-    const processedRows = items.map((item, index) => {
+    const processedRows = validItems.map((item, index) => {
       const payers = (item.payers || '').split(',').map(normalizeName).filter(Boolean);
       const splitters = (item.splitters || '').split(',').map(normalizeName).filter(Boolean);
       const cost = Number(item.total_cost);
@@ -193,24 +196,26 @@ const ItemsTable: React.FC = () => {
   if (balancesError) return <p>Error loading balances: {balancesError.message}</p>;
 
   return (
-    <Box sx={{ mt: 4, height: 4000, width: '100%' }}>
+    <>
       <Typography variant="h4" component="h2" gutterBottom>
         Items
       </Typography>
-      <DataGrid
-        rows={rows}
-        columns={columns}
-        pageSizeOptions={[10, 25, 50, 100, items.length]}
-        initialState={{
-          pagination: {
-            paginationModel: { pageSize: items.length, page: 0 },
-          },
-        }}
-        disableColumnFilter={false}
-        disableColumnSelector={false}
-        disableDensitySelector={false}
-      />
-    </Box>
+      <Box sx={{ height: 600, width: '100%' }}>
+        <DataGrid
+          rows={rows}
+          columns={columns}
+          pageSizeOptions={[10, 25, 50, 100]}
+          initialState={{
+            pagination: {
+              paginationModel: { pageSize: 10, page: 0 },
+            },
+          }}
+          disableColumnFilter={false}
+          disableColumnSelector={false}
+          disableDensitySelector={false}
+        />
+      </Box>
+    </>
   );
 };
 

@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { useCsv } from '../hooks/useCsv';
 import type { ItemRow } from '../types';
 import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from 'recharts';
-import { Box, Typography } from '@mui/material';
+import { Typography } from '@mui/material';
 import { categorize } from '../utils/categorize';
 
 const SpendingChart: React.FC = () => {
@@ -13,7 +13,9 @@ const SpendingChart: React.FC = () => {
 
     const categories: { [key: string]: number } = {};
 
-    items.forEach(item => {
+    items
+      .filter((item) => item.item)
+      .forEach(item => {
       const category = categorize(item.item);
       const cost = Number(item.total_cost);
       if (!categories[category]) {
@@ -34,18 +36,18 @@ const SpendingChart: React.FC = () => {
   const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#AF19FF'];
 
   return (
-    <Box sx={{ mt: 4, width: '100%', height: 400 }}>
+    <>
       <Typography variant="h4" component="h2" gutterBottom>
         Spending by Category
       </Typography>
-      <ResponsiveContainer>
+      <ResponsiveContainer width="100%" height={300}>
         <PieChart>
           <Pie
             data={categoryData}
             cx="50%"
             cy="50%"
             labelLine={false}
-            outerRadius={150}
+            outerRadius={120}
             fill="#8884d8"
             dataKey="value"
             nameKey="name"
@@ -59,7 +61,7 @@ const SpendingChart: React.FC = () => {
           <Legend />
         </PieChart>
       </ResponsiveContainer>
-    </Box>
+    </>
   );
 };
 

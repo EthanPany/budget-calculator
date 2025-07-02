@@ -14,9 +14,19 @@ export function useCsv<T>(fileName: string) {
         Papa.parse<T>(text, {
           header: true,
           dynamicTyping: true,
-          skipEmptyLines: true,
+          skipEmptyLines: 'greedy',
           complete: (result) => {
-            setData(result.data);
+            const cleanData = result.data.filter((row: any) => {
+              if (!row) return false;
+              if (fileName === 'balances.csv') {
+                return row.name !== null && row.name !== '';
+              }
+              if (fileName === 'items_enriched.csv') {
+                return row.item !== null && row.item !== '';
+              }
+              return true; // For any other file, don't filter based on these specific columns
+            });
+            setData(cleanData as T[]);
             setLoading(false);
           },
           error: (err) => {
