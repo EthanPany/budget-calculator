@@ -200,7 +200,7 @@ const ItemsTable: React.FC = () => {
       <Typography variant="h4" component="h2" gutterBottom>
         Items
       </Typography>
-      <Box sx={{ height: '75vh', width: '100%' }}>
+      <Box sx={{ height: '500vh', width: '100%' }}>
         <DataGrid
           rows={rows}
           columns={columns}
