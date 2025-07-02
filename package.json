@@ -1,7 +1,12 @@
 {
-  "dependencies": {
-    "@fortawesome/fontawesome-svg-core": "^6.7.2",
-    "@fortawesome/free-solid-svg-icons": "^6.7.2",
-    "@fortawesome/react-fontawesome": "^0.2.2"
-  }
+  "name": "trip-balancer",
+  "version": "1.0.0",
+  "description": "A tool to calculate and visualize trip expenses.",
+  "private": true,
+  "scripts": {
+    "install": "cd frontend && npm install",
+    "dev": "cd frontend && npm run dev",
+    "build": "cd frontend && npm run build"
+  },
+  "author": ""
 }
