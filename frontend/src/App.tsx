@@ -151,8 +151,8 @@ function App() {
       <Container maxWidth="lg" sx={{ mt: 4, mb: 4 }}>
         <Grid container spacing={3}>
           {!hasData && (
-            <Grid item xs={12}>
-              <Paper sx={{ p: 2 }}>
+            <Grid container xs={12}>
+              <Paper sx={{ p: 2, width: '100%' }}>
                 <Typography variant="h5" gutterBottom>
                   Upload Your Expense CSV
                 </Typography>
@@ -184,18 +184,18 @@ function App() {
           {hasData && (
             <Fade in={hasData}>
               <Grid container spacing={3} sx={{p: 2}}>
-                <Grid item xs={12}>
-                  <Paper sx={{ p: 2, display: 'flex', flexDirection: 'column' }}>
+                <Grid container xs={12}>
+                  <Paper sx={{ p: 2, display: 'flex', flexDirection: 'column', width: '100%' }}>
                     <BalancesChart data={balances} />
                   </Paper>
                 </Grid>
-                <Grid item xs={12} md={5}>
-                  <Paper sx={{ p: 2, display: 'flex', flexDirection: 'column' }}>
+                <Grid container xs={12} md={5}>
+                  <Paper sx={{ p: 2, display: 'flex', flexDirection: 'column', width: '100%' }}>
                     <BalancesTable data={balances} />
                   </Paper>
                 </Grid>
-                <Grid item xs={12} md={7}>
-                  <Paper sx={{ p: 2, display: 'flex', flexDirection: 'column' }}>
+                <Grid container xs={12} md={7}>
+                  <Paper sx={{ p: 2, display: 'flex', flexDirection: 'column', width: '100%' }}>
                     <ItemsTable data={enrichedItems} />
                   </Paper>
                 </Grid>

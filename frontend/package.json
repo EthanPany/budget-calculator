@@ -16,6 +16,7 @@
     "@mui/material": "^7.2.0",
     "@mui/x-data-grid": "^8.6.0",
     "@types/uuid": "^10.0.0",
+    "@vitejs/plugin-react-swc": "^3.10.2",
     "d3-scale": "^4.0.2",
     "papaparse": "^5.5.3",
     "react": "^19.1.0",
