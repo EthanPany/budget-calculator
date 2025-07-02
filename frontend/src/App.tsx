@@ -19,17 +19,17 @@ const App: React.FC = () => {
           <ThemeToggleButton />
         </Box>
         <Grid container spacing={4}>
-          <Grid xs={12} md={4}>
+          <Grid xs={12}>
             <Box sx={{ p: 3, bgcolor: 'background.paper', borderRadius: 2, height: '100%' }}>
               <BalancesTable />
             </Box>
           </Grid>
-          <Grid xs={12} md={4}>
+          <Grid xs={12}>
             <Box sx={{ p: 3, bgcolor: 'background.paper', borderRadius: 2, height: '100%' }}>
               <BalancesChart />
             </Box>
           </Grid>
-          <Grid xs={12} md={4}>
+          <Grid xs={12}>
             <Box sx={{ p: 3, bgcolor: 'background.paper', borderRadius: 2, height: '100%' }}>
               <SpendingChart />
             </Box>

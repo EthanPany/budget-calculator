@@ -1,15 +1,18 @@
-export interface ItemRow {
-  item: string;
-  total_cost: number;
-  num_splitters: number;
-  splitters: string;
-  num_payers: number;
-  payers: string;
-  share_each: number;
+export interface Item {
+  '#': number;
+  'Item': string;
+  'Cost': number;
+  'Category': string;
+  'Date': string;
+  'Split By': string;
+  'Paid By': string;
+  'Already paid': string;
+  [key: string]: string | number;
 }
 
-export interface BalanceRow {
+export interface Balance {
+  id: string;
   name: string;
-  net_balance: number;
+  netBalance: number;
 }
 
