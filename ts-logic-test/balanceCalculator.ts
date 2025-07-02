@@ -6,7 +6,8 @@ export interface RawItem {
   'Note': string;
   'Pay by': string;
   'Created time': string;
-  'Already paid': string;
+  'Already paid'?: string;
+  'Paid by'?: string;
 }
 
 export interface EnrichedItem {
@@ -61,14 +62,14 @@ export const calculateBalances = (data: RawItem[]): { enrichedItems: EnrichedIte
       continue;
     }
 
-    const allPayers = splitPeople(row['Pay by']);
-    if (allPayers.length > 1) {
-        console.warn(`Row ${index + 2} ('${itemName}'): Multiple people found in 'Pay by'. Only using the first: '${allPayers[0]}'.`);
-    }
+    const payers = [
+      ...splitPeople(row['Pay by'] || ''),
+      ...splitPeople(row['Already paid'] || ''),
+      ...splitPeople(row['Paid by'] || '')
+    ];
 
-    const payers = allPayers.slice(0, 1);
     if (payers.length === 0) {
-      console.warn(`Row ${index + 2} ('${itemName}'): 'Pay by' (payers) is empty. Skipping.`);
+      console.warn(`Row ${index + 2} ('${itemName}'): All payer columns are empty. Skipping.`);
       continue;
     }
 
