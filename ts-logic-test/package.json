@@ -1,0 +1,20 @@
+{
+  "name": "ts-logic-test",
+  "version": "1.0.0",
+  "description": "Isolated test environment for TS calculation logic",
+  "main": "dist/test.js",
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && node dist/test.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@types/node": "^24.0.10",
+    "@types/papaparse": "^5.3.16",
+    "papaparse": "^5.5.3",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.8.3"
+  }
+}
