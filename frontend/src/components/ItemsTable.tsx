@@ -196,11 +196,11 @@ const ItemsTable: React.FC = () => {
   if (balancesError) return <p>Error loading balances: {balancesError.message}</p>;
 
   return (
-    <>
+    <Box sx={{ height: 'auto', width: '100%' }}>
       <Typography variant="h4" component="h2" gutterBottom>
         Items
       </Typography>
-      <Box sx={{ height: 600, width: '100%' }}>
+      <Box sx={{ height: '75vh', width: '100%' }}>
         <DataGrid
           rows={rows}
           columns={columns}
@@ -210,12 +210,12 @@ const ItemsTable: React.FC = () => {
               paginationModel: { pageSize: 100, page: 0 },
             },
           }}
+          rowHeight={80}
           disableColumnFilter={false}
-          disableColumnSelector={false}
-          disableDensitySelector={false}
+          disableRowSelectionOnClick
         />
       </Box>
-    </>
+    </Box>
   );
 };
 

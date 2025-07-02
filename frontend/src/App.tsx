@@ -1,47 +1,20 @@
 import React from 'react';
-import BalancesTable from './components/BalancesTable';
-import ItemsTable from './components/ItemsTable';
-import BalancesChart from './components/BalancesChart';
-import SpendingChart from './components/SpendingChart';
-import { Container, Typography, Grid, Box, CssBaseline } from '@mui/material';
-import ScrollToTop from './components/ScrollToTop';
-import ThemeToggleButton from './components/ThemeToggleButton';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { CssBaseline } from '@mui/material';
+import FileUploadPage from './pages/FileUploadPage';
+import DashboardPage from './pages/DashboardPage';
 
 const App: React.FC = () => {
   return (
     <>
       <CssBaseline />
-      <Container maxWidth="xl" sx={{ mt: 4, mb: 4 }}>
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 4 }}>
-          <Typography variant="h2" component="h1">
-            Trip Balancer Dashboard
-          </Typography>
-          <ThemeToggleButton />
-        </Box>
-        <Grid container spacing={4}>
-          <Grid xs={12}>
-            <Box sx={{ p: 3, bgcolor: 'background.paper', borderRadius: 2, height: '100%' }}>
-              <BalancesTable />
-            </Box>
-          </Grid>
-          <Grid xs={12}>
-            <Box sx={{ p: 3, bgcolor: 'background.paper', borderRadius: 2, height: '100%' }}>
-              <BalancesChart />
-            </Box>
-          </Grid>
-          <Grid xs={12}>
-            <Box sx={{ p: 3, bgcolor: 'background.paper', borderRadius: 2, height: '100%' }}>
-              <SpendingChart />
-            </Box>
-          </Grid>
-          <Grid xs={12}>
-            <Box sx={{ p: 3, bgcolor: 'background.paper', borderRadius: 2 }}>
-              <ItemsTable />
-            </Box>
-          </Grid>
-        </Grid>
-        <ScrollToTop />
-      </Container>
+      <Router>
+        <Routes>
+          <Route path="/upload" element={<FileUploadPage />} />
+          <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="*" element={<Navigate to="/upload" />} />
+        </Routes>
+      </Router>
     </>
   );
 }
