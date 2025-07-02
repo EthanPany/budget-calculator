@@ -207,7 +207,7 @@ const ItemsTable: React.FC = () => {
           pageSizeOptions={[10, 25, 50, 100]}
           initialState={{
             pagination: {
-              paginationModel: { pageSize: 10, page: 0 },
+              paginationModel: { pageSize: 100, page: 0 },
             },
           }}
           disableColumnFilter={false}

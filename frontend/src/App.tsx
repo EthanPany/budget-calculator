@@ -3,44 +3,38 @@ import BalancesTable from './components/BalancesTable';
 import ItemsTable from './components/ItemsTable';
 import BalancesChart from './components/BalancesChart';
 import SpendingChart from './components/SpendingChart';
-import { Container, Typography, Grid, createTheme, ThemeProvider, CssBaseline, Box } from '@mui/material';
+import { Container, Typography, Grid, Box, CssBaseline } from '@mui/material';
 import ScrollToTop from './components/ScrollToTop';
-
-const darkTheme = createTheme({
-  palette: {
-    mode: 'dark',
-    background: {
-      default: '#121212',
-      paper: '#1e1e1e',
-    },
-  },
-});
+import ThemeToggleButton from './components/ThemeToggleButton';
 
 const App: React.FC = () => {
   return (
-    <ThemeProvider theme={darkTheme}>
+    <>
       <CssBaseline />
       <Container maxWidth="xl" sx={{ mt: 4, mb: 4 }}>
-        <Typography variant="h2" component="h1" gutterBottom align="center" sx={{ mb: 4 }}>
-          Trip Balancer Dashboard
-        </Typography>
+        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 4 }}>
+          <Typography variant="h2" component="h1">
+            Trip Balancer Dashboard
+          </Typography>
+          <ThemeToggleButton />
+        </Box>
         <Grid container spacing={4}>
-          <Grid item xs={12} md={6}>
-            <Box sx={{ p: 3, bgcolor: 'background.paper', borderRadius: 2 }}>
+          <Grid xs={12} md={4}>
+            <Box sx={{ p: 3, bgcolor: 'background.paper', borderRadius: 2, height: '100%' }}>
               <BalancesTable />
             </Box>
           </Grid>
-          <Grid item xs={12} md={6}>
-            <Box sx={{ p: 3, bgcolor: 'background.paper', borderRadius: 2 }}>
+          <Grid xs={12} md={4}>
+            <Box sx={{ p: 3, bgcolor: 'background.paper', borderRadius: 2, height: '100%' }}>
               <BalancesChart />
             </Box>
           </Grid>
-          <Grid item xs={12}>
-            <Box sx={{ p: 3, bgcolor: 'background.paper', borderRadius: 2 }}>
+          <Grid xs={12} md={4}>
+            <Box sx={{ p: 3, bgcolor: 'background.paper', borderRadius: 2, height: '100%' }}>
               <SpendingChart />
             </Box>
           </Grid>
-          <Grid item xs={12}>
+          <Grid xs={12}>
             <Box sx={{ p: 3, bgcolor: 'background.paper', borderRadius: 2 }}>
               <ItemsTable />
             </Box>
@@ -48,7 +42,7 @@ const App: React.FC = () => {
         </Grid>
         <ScrollToTop />
       </Container>
-    </ThemeProvider>
+    </>
   );
 }
 
