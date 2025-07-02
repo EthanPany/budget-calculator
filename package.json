@@ -3,7 +3,13 @@
     "@fortawesome/fontawesome-svg-core": "^6.7.2",
     "@fortawesome/free-solid-svg-icons": "^6.7.2",
     "@fortawesome/react-fontawesome": "^0.2.2",
+    "papaparse": "^5.5.3",
     "react-dropzone": "^14.3.8",
     "react-router-dom": "^7.6.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.10",
+    "@types/papaparse": "^5.3.16",
+    "ts-node": "^10.9.2"
   }
 }
