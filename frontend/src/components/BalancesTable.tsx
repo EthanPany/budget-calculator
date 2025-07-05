@@ -1,53 +1,37 @@
 import React from 'react';
 import { useCsv } from '../hooks/useCsv';
-import type { BalanceRow } from '../types';
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Typography,
-} from '@mui/material';
+import type { Balance } from '../types';
+import { Typography } from '@mui/material';
+import { DataGrid, type GridColDef } from '@mui/x-data-grid';
+
+const columns: GridColDef[] = [
+  { field: 'name', headerName: 'Name', width: 150 },
+  { field: 'net_balance', headerName: 'Net Balance', type: 'number', width: 150 },
+];
 
 const BalancesTable: React.FC = () => {
-  const { data, loading, error } = useCsv<BalanceRow>('balances.csv');
+  const { data, loading, error } = useCsv<Balance>('balances.csv');
 
-  if (loading) return <p>Loading balances...</p>;
-  if (error) return <p>Error loading balances: {error.message}</p>;
+  if (loading) return <p>Loading table...</p>;
+  if (error) return <p>Error loading table data: {error.message}</p>;
+
+  // Ensure every row has a unique 'id'
+  const rows = data.map((row, index) => ({
+    ...row,
+    id: row.id || index,
+  }));
 
   return (
-    <>
+    <div style={{ height: 400, width: '100%' }}>
       <Typography variant="h4" component="h2" gutterBottom>
-        Net Balances
+        Balances
       </Typography>
-      <TableContainer>
-        <Table sx={{ minWidth: '100%' }} aria-label="balances table">
-          <TableHead>
-            <TableRow>
-              <TableCell>Name</TableCell>
-              <TableCell align="right">Net Balance</TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {data
-              .filter((row) => row.name)
-              .map((row) => (
-                <TableRow
-                  key={row.name}
-                  sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
-                >
-                  <TableCell component="th" scope="row">
-                    {row.name}
-                  </TableCell>
-                  <TableCell align="right">{Number(row.net_balance).toFixed(2)}</TableCell>
-                </TableRow>
-              ))}
-          </TableBody>
-        </Table>
-      </TableContainer>
-    </>
+      <DataGrid
+        rows={rows}
+        columns={columns}
+        pageSizeOptions={[5, 10]}
+      />
+    </div>
   );
 };
 

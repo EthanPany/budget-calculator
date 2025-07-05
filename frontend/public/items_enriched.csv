@@ -1,22 +1,22 @@
 item,total_cost,num_splitters,splitters,num_payers,payers,share_each
-SD晚饭+27Fog harbor,210.0,2,"Carl He,Betty He",1,Zac liu,105.0
+SD晚饭+27Fog harbor,210,2,"Carl He,Betty He",1,Zac liu,105
 Car rental,212.09,5,"Ethan pan,Zac liu,Jack Zhang,Carl He,Betty He",1,Ethan pan,42.418
 Camp SIde,144.48,5,"Ethan pan,Zac liu,Jack Zhang,Carl He,Betty He",1,Ethan pan,28.895999999999997
-SD Hotel,1759.65,4,"Zac liu,Jack Zhang,Carl He,Betty He",1,Betty He,439.9125
-San Jose Hotel,422.0,5,"Betty He,Zac liu,Jack Zhang,Ethan pan,Carl He",1,Betty He,84.4
-SF Hotel,1241.69,5,"Betty He,Zac liu,Jack Zhang,Ethan pan,Carl He",1,Betty He,248.33800000000002
+SD Hotel,1759.65,4,"Zac liu,Jack Zhang,Carl He,Betty He",3,"Betty He,Carl He,Zac liu",439.9125
+San Jose Hotel,422,5,"Betty He,Zac liu,Jack Zhang,Ethan pan,Carl He",3,"Betty He,Carl He,Zac liu",84.4
+SF Hotel,1241.69,5,"Betty He,Zac liu,Jack Zhang,Ethan pan,Carl He",3,"Betty He,Carl He,Zac liu",248.33800000000002
 LA Hotel,1689.1,5,"Betty He,Zac liu,Jack Zhang,Ethan pan,Carl He",1,Zac liu,337.82
-Alcatraz Island,338.25,5,"Betty He,Zac liu,Jack Zhang,Ethan pan,Carl He",1,Betty He,67.65
-Fishing cruise,310.5,4,"Betty He,Zac liu,Jack Zhang,Carl He",1,Betty He,77.625
-italian food,125.0,4,"Zac liu,Jack Zhang,Carl He,Betty He",1,Jack Zhang,31.25
-Mediterranean food,181.0,4,"Carl He,Zac liu,Jack Zhang,Betty He",1,Jack Zhang,45.25
-外卖➕渔具,216.0,4,"Zac liu,Jack Zhang,Carl He,Betty He",1,Jack Zhang,54.0
-墨西哥菜,150.0,4,"Jack Zhang,Zac liu,Carl He,Betty He",1,Jack Zhang,37.5
-生蚝饭,220.0,4,"Jack Zhang,Zac liu,Carl He,Betty He",1,Jack Zhang,55.0
-汉堡queen,183.0,4,"Jack Zhang,Zac liu,Carl He,Betty He",1,Jack Zhang,45.75
-炸鸡,61.0,4,"Jack Zhang,Zac liu,Carl He,Betty He",1,Jack Zhang,15.25
-船,156.0,4,"Zac liu,Jack Zhang,Carl He,Betty He",1,Zac liu,39.0
-Morning glory,141.0,4,"Jack Zhang,Zac liu,Carl He,Betty He",1,Jack Zhang,35.25
+Alcatraz Island,338.25,5,"Betty He,Zac liu,Jack Zhang,Ethan pan,Carl He",3,"Betty He,Carl He,Zac liu",67.65
+Fishing cruise,310.5,4,"Betty He,Zac liu,Jack Zhang,Carl He",3,"Betty He,Carl He,Zac liu",77.625
+italian food,125,4,"Zac liu,Jack Zhang,Carl He,Betty He",2,"Jack Zhang,Zac liu",31.25
+Mediterranean food,181,4,"Carl He,Zac liu,Jack Zhang,Betty He",2,"Jack Zhang,Zac liu",45.25
+外卖➕渔具,216,4,"Zac liu,Jack Zhang,Carl He,Betty He",3,"Jack Zhang,Zac liu,Carl He",54
+墨西哥菜,150,4,"Jack Zhang,Zac liu,Carl He,Betty He",2,"Jack Zhang,Zac liu",37.5
+生蚝饭,220,4,"Jack Zhang,Zac liu,Carl He,Betty He",2,"Jack Zhang,Zac liu",55
+汉堡queen,183,4,"Jack Zhang,Zac liu,Carl He,Betty He",2,"Jack Zhang,Zac liu",45.75
+炸鸡,61,4,"Jack Zhang,Zac liu,Carl He,Betty He",2,"Jack Zhang,Zac liu",15.25
+船,156,4,"Zac liu,Jack Zhang,Carl He,Betty He",1,Zac liu,39
+Morning glory,141,4,"Jack Zhang,Zac liu,Carl He,Betty He",1,Jack Zhang,35.25
 SD Uber,145.4,4,"Zac liu,Jack Zhang,Carl He,Betty He",1,Betty He,36.35
 SD Uber J,80.67,4,"Betty He,Zac liu,Jack Zhang,Carl He",1,Jack Zhang,20.1675
 Hertz Rent-a-Car LOS ANGELES AIRPORT 16-17,183.81,4,"Zac liu,Jack Zhang,Carl He,Betty He",1,Ethan pan,45.9525
@@ -26,29 +26,29 @@ SPOTHERO,15.86,5,"Ethan pan,Zac liu,Jack Zhang,Betty He,Carl He",1,Ethan pan,3.1
 SUSHI TSUJITA - CLOS,170.98,5,"Betty He,Zac liu,Ethan pan,Jack Zhang,Carl He",1,Ethan pan,34.196
 Lyft,19.97,4,"Zac liu,Jack Zhang,Carl He,Betty He",1,Ethan pan,4.9925
 LA BREA GAS,33.09,5,"Ethan pan,Zac liu,Jack Zhang,Betty He,Carl He",1,Ethan pan,6.618
-Hertz Rent-a-Car,123.0,5,"Ethan pan,Zac liu,Jack Zhang,Carl He,Betty He",1,Ethan pan,24.6
+Hertz Rent-a-Car,123,5,"Ethan pan,Zac liu,Jack Zhang,Carl He,Betty He",1,Ethan pan,24.6
 McDonald's,7.45,2,"Zac liu,Ethan pan",1,Ethan pan,3.725
-SPOTHERO 停车,12.0,5,"Ethan pan,Zac liu,Jack Zhang,Carl He,Betty He",1,Ethan pan,2.4
-LA ONG 泰国餐,225.0,5,"Ethan pan,Zac liu,Jack Zhang,Betty He,Carl He",1,Ethan pan,45.0
-HAE JANG CHON,300.0,5,"Ethan pan,Zac liu,Jack Zhang,Carl He,Betty He",1,Ethan pan,60.0
+SPOTHERO 停车,12,5,"Ethan pan,Zac liu,Jack Zhang,Carl He,Betty He",1,Ethan pan,2.4
+LA ONG 泰国餐,225,5,"Ethan pan,Zac liu,Jack Zhang,Betty He,Carl He",1,Ethan pan,45
+HAE JANG CHON,300,5,"Ethan pan,Zac liu,Jack Zhang,Carl He,Betty He",1,Ethan pan,60
 Uber,42.4,5,"Ethan pan,Zac liu,Carl He,Betty He,Jack Zhang",1,Ethan pan,8.48
 IN-N-OUT SAN JUAN CAPO 第二餐,16.7,4,"Zac liu,Jack Zhang,Carl He,Betty He",1,Ethan pan,4.175
 Lyft,25.87,5,"Ethan pan,Zac liu,Carl He,Betty He,Jack Zhang",1,Ethan pan,5.174
-Lyft,47.0,5,"Ethan pan,Zac liu,Carl He,Betty He,Jack Zhang",1,Ethan pan,9.4
-Lyft ,56.81,5,"Ethan pan,Zac liu,Jack Zhang,Carl He,Betty He",1,Ethan pan,11.362
+Lyft,47,5,"Ethan pan,Zac liu,Carl He,Betty He,Jack Zhang",1,Ethan pan,9.4
+"Lyft ",56.81,5,"Ethan pan,Zac liu,Jack Zhang,Carl He,Betty He",1,Ethan pan,11.362
 Lyft,33.3,5,"Ethan pan,Zac liu,Jack Zhang,Carl He,Betty He",1,Ethan pan,6.659999999999999
 Lyft,43.41,5,"Ethan pan,Zac liu,Jack Zhang,Carl He,Betty He",1,Ethan pan,8.681999999999999
 soul food,259.6,5,"Jack Zhang,Ethan pan,Zac liu,Carl He,Betty He",1,Jack Zhang,51.92
-渔人码头晚饭,196.0,5,"Jack Zhang,Zac liu,Ethan pan,Carl He,Betty He",1,Jack Zhang,39.2
+渔人码头晚饭,196,5,"Jack Zhang,Zac liu,Ethan pan,Carl He,Betty He",1,Jack Zhang,39.2
 uber,23.51,5,"Jack Zhang,Zac liu,Ethan pan,Carl He,Betty He",1,Jack Zhang,4.702
-硅谷午饭,130.0,5,"Jack Zhang,Zac liu,Ethan pan,Carl He,Betty He",1,Jack Zhang,26.0
-沃尔玛胶片,120.0,2,"Jack Zhang,Betty He",1,Jack Zhang,60.0
-丹麦菜,230.0,5,"Jack Zhang,Zac liu,Ethan pan,Carl He,Betty He",1,Jack Zhang,46.0
-越南粉,102.0,4,"Jack Zhang,Ethan pan,Carl He,Betty He",1,Jack Zhang,25.5
-Liability 保险,15.0,5,"Ethan pan,Zac liu,Jack Zhang,Betty He,Carl He",1,Ethan pan,3.0
+硅谷午饭,130,5,"Jack Zhang,Zac liu,Ethan pan,Carl He,Betty He",1,Jack Zhang,26
+沃尔玛胶片,120,2,"Jack Zhang,Betty He",1,Jack Zhang,60
+丹麦菜,230,5,"Jack Zhang,Zac liu,Ethan pan,Carl He,Betty He",1,Jack Zhang,46
+越南粉,102,4,"Jack Zhang,Ethan pan,Carl He,Betty He",1,Jack Zhang,25.5
+Liability 保险,15,5,"Ethan pan,Zac liu,Jack Zhang,Betty He,Carl He",1,Ethan pan,3
 Uber Eats,61.33,3,"Ethan pan,Carl He,Betty He",1,Ethan pan,20.44333333333333
-LADOT METER PARKING,3.0,5,"Ethan pan,Jack Zhang,Zac liu,Carl He,Betty He",1,Ethan pan,0.6
-TST* FUSION KITCHEN 乌克兰菜,190.0,5,"Ethan pan,Zac liu,Jack Zhang,Carl He,Betty He",1,Ethan pan,38.0
+LADOT METER PARKING,3,5,"Ethan pan,Jack Zhang,Zac liu,Carl He,Betty He",1,Ethan pan,0.6
+TST* FUSION KITCHEN 乌克兰菜,190,5,"Ethan pan,Zac liu,Jack Zhang,Carl He,Betty He",1,Ethan pan,38
 Walmart,211.1,5,"Ethan pan,Zac liu,Jack Zhang,Carl He,Betty He",1,Ethan pan,42.22
 KING FREDE 酒店 solvang,256.8,5,"Ethan pan,Zac liu,Jack Zhang,Carl He,Betty He",1,Ethan pan,51.36
 油费,24.3,5,"Jack Zhang,Zac liu,Ethan pan,Carl He,Betty He",1,Zac liu,4.86
@@ -59,7 +59,7 @@ GRAND GAS UNION,69.49,5,"Ethan pan,Zac liu,Jack Zhang,Carl He,Betty He",1,Ethan 
 Uber Eats,69.59,4,"Ethan pan,Zac liu,Jack Zhang,Carl He",1,Ethan pan,17.3975
 STANFORD PARKMOBILE,7.49,3,"Ethan pan,Carl He,Betty He",1,Ethan pan,2.4966666666666666
 BOUDIN BAKERY - 427 - SAN,129.42,5,"Ethan pan,Zac liu,Jack Zhang,Carl He,Betty He",1,Ethan pan,25.883999999999997
-COIT TOWER - GIFT SHOP,35.0,5,"Ethan pan,Zac liu,Jack Zhang,Betty He,Carl He",1,Ethan pan,7.0
+COIT TOWER - GIFT SHOP,35,5,"Ethan pan,Zac liu,Jack Zhang,Betty He,Carl He",1,Ethan pan,7
 Chick-fil-A,59.73,5,"Ethan pan,Zac liu,Jack Zhang,Carl He,Betty He",1,Ethan pan,11.946
 换quoters,17.07,4,"Zac liu,Jack Zhang,Carl He,Betty He",1,Ethan pan,4.2675
 Uber换零钱+可乐,87.22,5,"Zac liu,Jack Zhang,Ethan pan,Carl He,Betty He",1,Zac liu,17.444
@@ -71,7 +71,7 @@ Lift,48.11,3,"Ethan pan,Jack Zhang,Zac liu",1,Ethan pan,16.036666666666665
 Hertz,123.74,5,"Ethan pan,Zac liu,Jack Zhang,Carl He,Betty He",1,Ethan pan,24.747999999999998
 Hertz,341.93,5,"Ethan pan,Zac liu,Jack Zhang,Carl He,Betty He",1,Ethan pan,68.386
 kayaking,375.24,4,"Betty He,Zac liu,Jack Zhang,Carl He",1,Betty He,93.81
-Academy Museum ,125.0,5,"Betty He,Jack Zhang,Zac liu,Ethan pan,Carl He",1,Betty He,25.0
+"Academy Museum ",125,5,"Betty He,Jack Zhang,Zac liu,Ethan pan,Carl He",1,Betty He,25
 SF Uber,129.52,5,"Betty He,Zac liu,Jack Zhang,Carl He,Ethan pan",1,Betty He,25.904000000000003
 Last day SF Uber,102.88,3,"Betty He,Zac liu,Carl He",1,Betty He,34.29333333333333
 B&C Uber,99.8,2,"Betty He,Carl He",1,Betty He,49.9

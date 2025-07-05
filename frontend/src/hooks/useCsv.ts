@@ -14,7 +14,7 @@ export function useCsv<T>(fileName: string) {
         Papa.parse<T>(text, {
           header: true,
           dynamicTyping: true,
-          skipEmptyLines: 'greedy',
+          skipEmptyLines: true,
           complete: (result) => {
             const cleanData = result.data.filter((row: any) => {
               if (!row) return false;
@@ -29,13 +29,13 @@ export function useCsv<T>(fileName: string) {
             setData(cleanData as T[]);
             setLoading(false);
           },
-          error: (err) => {
+          error: (err: Error) => {
             setError(err);
             setLoading(false);
           },
         });
-      } catch (e) {
-        setError(e as Error);
+      } catch (err) {
+        setError(err as Error);
         setLoading(false);
       }
     };

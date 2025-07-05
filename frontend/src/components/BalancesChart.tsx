@@ -1,11 +1,11 @@
 import React from 'react';
 import { useCsv } from '../hooks/useCsv';
-import type { BalanceRow } from '../types';
+import type { Balance } from '../types';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { Typography } from '@mui/material';
 
 const BalancesChart: React.FC = () => {
-  const { data, loading, error } = useCsv<BalanceRow>('balances.csv');
+  const { data, loading, error } = useCsv<Balance>('balances.csv');
 
   if (loading) return <p>Loading chart...</p>;
   if (error) return <p>Error loading chart data: {error.message}</p>;

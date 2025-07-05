@@ -1,63 +1,78 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import { useCsv } from '../hooks/useCsv';
-import type { ItemRow } from '../types';
+import type { Item } from '../types';
 import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { Typography } from '@mui/material';
 import { categorize } from '../utils/categorize';
 
+const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#AF19FF'];
+
 const SpendingChart: React.FC = () => {
-  const { data: items, loading, error } = useCsv<ItemRow>('items_enriched.csv');
+  const { data, loading, error } = useCsv<Item>('items_enriched.csv');
 
-  const categoryData = useMemo(() => {
-    if (!items.length) return [];
+  const chartData = React.useMemo(() => {
+    if (!data || data.length === 0) return [];
 
-    const categories: { [key: string]: number } = {};
-
-    items
-      .filter((item) => item.item)
-      .forEach(item => {
-      const category = categorize(item.item);
+    const spendingByCategory = data.reduce((acc, item) => {
+      if (!item || !item.item) return acc;
+      const category = categorize(String(item.item));
       const cost = Number(item.total_cost);
-      if (!categories[category]) {
-        categories[category] = 0;
+      if (!isNaN(cost)) {
+        acc[category] = (acc[category] || 0) + cost;
       }
-      categories[category] += cost;
-    });
+      return acc;
+    }, {} as { [key: string]: number });
 
-    return Object.keys(categories).map(name => ({
+    const totalSpending = Object.values(spendingByCategory).reduce((acc, value) => acc + value, 0);
+
+    return Object.entries(spendingByCategory).map(([name, value]) => ({
       name,
-      value: parseFloat(categories[name].toFixed(2)),
+      value,
+      percent: totalSpending > 0 ? ((value / totalSpending) * 100).toFixed(2) : "0.00"
     }));
-  }, [items]);
+  }, [data]);
 
   if (loading) return <p>Loading chart...</p>;
   if (error) return <p>Error loading chart data: {error.message}</p>;
 
-  const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#AF19FF'];
+  const RADIAN = Math.PI / 180;
+  const renderCustomizedLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, percent }: any) => {
+    if (percent === undefined) {
+      return null;
+    }
+    const radius = innerRadius + (outerRadius - innerRadius) * 0.5;
+    const x = cx + radius * Math.cos(-midAngle * RADIAN);
+    const y = cy + radius * Math.sin(-midAngle * RADIAN);
+
+    return (
+      <text x={x} y={y} fill="white" textAnchor={x > cx ? 'start' : 'end'} dominantBaseline="central">
+        {`${percent}%`}
+      </text>
+    );
+  };
 
   return (
     <>
       <Typography variant="h4" component="h2" gutterBottom>
         Spending by Category
       </Typography>
-      <ResponsiveContainer width="100%" height={300}>
+      <ResponsiveContainer width="100%" height={400}>
         <PieChart>
           <Pie
-            data={categoryData}
+            data={chartData}
             cx="50%"
             cy="50%"
-            labelLine={true}
-            outerRadius={100}
+            labelLine={false}
+            label={renderCustomizedLabel}
+            outerRadius={150}
             fill="#8884d8"
             dataKey="value"
-            nameKey="name"
-            label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
           >
-            {categoryData.map((entry, index) => (
+            {chartData.map((_entry, index) => (
               <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
             ))}
           </Pie>
-          <Tooltip formatter={(value: number) => `$${value.toFixed(2)}`} />
+          <Tooltip formatter={(value: number, _name: string, entry: any) => `${entry.payload.name}: $${value.toFixed(2)} (${entry.payload.percent}%)`} />
           <Legend />
         </PieChart>
       </ResponsiveContainer>

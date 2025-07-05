@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { useCsv } from '../hooks/useCsv';
-import type { ItemRow, BalanceRow } from '../types';
+import type { Item, Balance } from '../types';
 import { Box, Typography, Chip } from '@mui/material';
 import { DataGrid } from '@mui/x-data-grid';
 import type { GridColDef } from '@mui/x-data-grid';
@@ -29,11 +29,18 @@ const personConfig: { [key: string]: { icon: any; color: string } } = {
 // Helper to normalize names for consistent matching
 const normalizeName = (name: string) => name.trim().toLowerCase();
 
+interface ProcessedRow extends Item {
+  id: number;
+  [key: string]: any;
+}
+
 const ItemsTable: React.FC = () => {
-  const { data: items, loading: itemsLoading, error: itemsError } = useCsv<ItemRow>('items_enriched.csv');
-  const { data: balances, loading: balancesLoading, error: balancesError } = useCsv<BalanceRow>('balances.csv');
+  const { data: items, loading: itemsLoading, error: itemsError } = useCsv<Item>('items_enriched.csv');
+  const { data: balances, loading: balancesLoading, error: balancesError } = useCsv<Balance>('balances.csv');
 
   const { columns, rows } = useMemo(() => {
+    if (itemsLoading || balancesLoading) return { columns: [], rows: [] };
+
     const validItems = items.filter(i => i && i.item);
     const validBalances = balances.filter(b => b && b.name);
 
@@ -51,11 +58,12 @@ const ItemsTable: React.FC = () => {
 
     const peopleMapping = validBalances.reduce((acc, b) => ({ ...acc, [normalizeName(b.name)]: b.name }), {} as { [key: string]: string });
     const people = Object.values(peopleMapping);
-    const runningBalances: { [key: string]: number } = people.reduce((acc, person) => ({ ...acc, [normalizeName(person)]: 0 }), {});
+    const runningBalances: { [key: string]: number } = people.reduce((acc, person) => ({ ...acc, [normalizeName(person)]: 0 }), {} as { [key: string]: number });
 
-    const processedRows = validItems.map((item, index) => {
-      const payers = (item.payers || '').split(',').map(normalizeName).filter(Boolean);
-      const splitters = (item.splitters || '').split(',').map(normalizeName).filter(Boolean);
+    const processedRows: ProcessedRow[] = validItems.map((item, index) => {
+      const payerName = (item.payers || '').toString().split(',')[0].trim();
+      const payer = normalizeName(payerName);
+      const splitters = (item.splitters || '').toString().split(',').map(normalizeName).filter(Boolean);
       const cost = Number(item.total_cost);
       
       if (splitters.length > 0) {
@@ -63,9 +71,8 @@ const ItemsTable: React.FC = () => {
         splitters.forEach(p => { if(runningBalances.hasOwnProperty(p)) runningBalances[p] -= share; });
       }
       
-      if (payers.length > 0) {
-        const credit = cost / payers.length;
-        payers.forEach(p => { if(runningBalances.hasOwnProperty(p)) runningBalances[p] += credit; });
+      if (payer) {
+        if(runningBalances.hasOwnProperty(payer)) runningBalances[payer] += cost;
       }
       
       const displayBalances: { [key: string]: string } = {};
@@ -76,11 +83,11 @@ const ItemsTable: React.FC = () => {
       return {
         id: index,
         ...item,
-        ...displayBalances
+        ...displayBalances,
       };
     });
 
-    const baseColumns: GridColDef[] = [
+    const baseColumns: GridColDef<ProcessedRow>[] = [
       {
         field: 'rowNumber',
         headerName: '#',
@@ -124,7 +131,7 @@ const ItemsTable: React.FC = () => {
         width: 250,
         sortable: false,
         renderCell: params => {
-          const splitters = (params.value || '').split(',').filter(Boolean);
+          const splitters = (params.value as string || '').split(',').filter(Boolean);
           return (
             <Box>
               <Typography variant="body2">{splitters.length} People</Typography>
@@ -152,44 +159,39 @@ const ItemsTable: React.FC = () => {
         width: 250,
         sortable: false,
         renderCell: params => {
-          const payers = (params.value || '').split(',').filter(Boolean);
+          const payerName = (params.value as string || '').split(',')[0].trim();
+          if (!payerName) return null;
+
+          const config = personConfig[normalizeName(payerName)];
           return (
             <Box>
-              <Typography variant="body2">{payers.length} People</Typography>
-              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
-                {payers.map((name: string) => {
-                  const config = personConfig[normalizeName(name)];
-                  return (
-                    <Chip 
-                      key={name}
-                      icon={config ? <FontAwesomeIcon icon={config.icon} /> : undefined}
-                      label={name} 
-                      size="small" 
-                      sx={{ backgroundColor: config ? config.color : undefined }}
-                    />
-                  );
-                })}
-              </Box>
+              <Typography variant="body2">1 Person</Typography>
+                <Chip 
+                  icon={config ? <FontAwesomeIcon icon={config.icon} /> : undefined}
+                  label={payerName} 
+                  size="small" 
+                  sx={{ backgroundColor: config ? config.color : undefined }}
+                />
             </Box>
           );
         }
       },
     ];
 
-    const peopleColumns: GridColDef[] = people.map(person => ({
+    const peopleColumns: GridColDef<ProcessedRow>[] = people.map(person => ({
       field: person,
       headerName: `${person}'s Balance`,
       type: 'number',
       width: 150,
       renderCell: params => (
-        <Typography color={params.value >= 0 ? 'green' : 'red'}>
+        <Typography color={Number(params.value) >= 0 ? 'green' : 'red'}>
           {Number(params.value).toFixed(2)}
         </Typography>
       )
     }));
 
     return { columns: [...baseColumns, ...peopleColumns], rows: processedRows };
-  }, [items, balances]);
+  }, [items, balances, itemsLoading, balancesLoading]);
 
   if (itemsLoading || balancesLoading) return <p>Loading items...</p>;
   if (itemsError) return <p>Error loading items: {itemsError.message}</p>;
