@@ -52,21 +52,43 @@ export const calculateBalances = (data: RawItem[]): { enrichedItems: EnrichedIte
     const alreadyPaidPeople = splitPeople(row['Already paid'] || '');
     
     // Calculate share per person
-    const share = cost / splitters.length;
+    const sharePerPerson = cost / splitters.length;
     
-    // Debit each splitter (but not those who already paid)
+    // Initialize balances for new people
     for (const person of splitters) {
-      if (!alreadyPaidPeople.includes(person)) {
-        // Person still owes their share
-        balancesMap.set(person, (balancesMap.get(person) || 0) - share);
+      if (!balancesMap.has(person)) {
+        balancesMap.set(person, 0);
       }
-      // If person already paid, their balance change is 0 (no debit)
     }
-
-    // Credit each payer (they paid the full amount)
-    const credit = cost / payers.length;
     for (const person of payers) {
-      balancesMap.set(person, (balancesMap.get(person) || 0) + credit);
+      if (!balancesMap.has(person)) {
+        balancesMap.set(person, 0);
+      }
+    }
+    
+    // Calculate how much each person should pay
+    splitters.forEach(splitter => {
+      // Only debit if they haven't already paid
+      if (!alreadyPaidPeople.includes(splitter)) {
+        balancesMap.set(splitter, (balancesMap.get(splitter) || 0) - sharePerPerson);
+      }
+    });
+    
+    // Credit the payer, but only for the amount they actually paid out of pocket
+    if (payers.length > 0) {
+      const payer = payers[0];
+      
+      // Calculate total amount already paid by others
+      let totalAlreadyPaid = 0;
+      alreadyPaidPeople.forEach(person => {
+        if (splitters.includes(person)) {
+          totalAlreadyPaid += sharePerPerson;
+        }
+      });
+      
+      // The payer should only be credited for what they actually paid out of pocket
+      const actualAmountPaid = cost - totalAlreadyPaid;
+      balancesMap.set(payer, (balancesMap.get(payer) || 0) + actualAmountPaid);
     }
 
     enrichedItems.push({
@@ -76,7 +98,7 @@ export const calculateBalances = (data: RawItem[]): { enrichedItems: EnrichedIte
       splitters: splitters.join(','),
       num_payers: payers.length,
       payers: payers.join(','),
-      share_each: share,
+      share_each: sharePerPerson,
       already_paid: alreadyPaidPeople.join(',') // Add this field to track who already paid
     });
   }

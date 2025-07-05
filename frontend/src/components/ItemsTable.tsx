@@ -33,6 +33,7 @@ interface ProcessedRow {
   splitters: string;
   payers: string;
   share_each: number;
+  already_paid: string;
   [key: string]: any; // For dynamic person balance columns
 }
 
@@ -76,14 +77,27 @@ const ItemsTable: React.FC = () => {
             if (!alreadyPaidPeople.includes(splitter)) {
               runningBalances[normalizedSplitter] -= share;
             }
-            // If they already paid, balance doesn't change (stays same)
+            // If they already paid, balance doesn't change (stays same as previous row)
           }
         });
       }
       
-      // Credit the payer
+      // Credit the payer (but only for the amount they actually paid out of pocket)
       if (payer && runningBalances.hasOwnProperty(payer)) {
-        runningBalances[payer] += cost;
+        // Calculate total amount already paid by others
+        let totalAlreadyPaid = 0;
+        if (splitters.length > 0) {
+          const share = cost / splitters.length;
+          alreadyPaidPeople.forEach(person => {
+            if (splitters.includes(person)) {
+              totalAlreadyPaid += share;
+            }
+          });
+        }
+        
+        // The payer should only be credited for what they actually paid out of pocket
+        const actualAmountPaid = cost - totalAlreadyPaid;
+        runningBalances[payer] += actualAmountPaid;
       }
       
       // Create a row with current running balances
@@ -94,6 +108,7 @@ const ItemsTable: React.FC = () => {
         splitters: item.splitters,
         payers: item.payers,
         share_each: item.share_each,
+        already_paid: item.already_paid,
       };
 
       // Add current balance for each person
@@ -147,19 +162,31 @@ const ItemsTable: React.FC = () => {
         width: 300,
         renderCell: (params) => {
           const splitters = (params.value as string || '').split(',').filter(Boolean);
+          const alreadyPaidPeople = (params.row.already_paid || '').split(',').filter(Boolean);
+          
           return (
             <Box>
               <Typography variant="body2">{splitters.length} People</Typography>
               <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
                 {splitters.map((name: string) => {
-                  const config = personConfig[normalizeName(name)];
+                  const trimmedName = name.trim();
+                  const config = personConfig[normalizeName(trimmedName)];
+                  const hasAlreadyPaid = alreadyPaidPeople.includes(trimmedName);
+                  
                   return (
                     <Chip 
-                      key={name}
+                      key={trimmedName}
                       icon={config ? <FontAwesomeIcon icon={config.icon} /> : undefined}
-                      label={name} 
+                      label={trimmedName}
                       size="small" 
-                      sx={{ backgroundColor: config ? config.color : undefined }}
+                      sx={{ 
+                        backgroundColor: config ? config.color : undefined,
+                        textDecoration: hasAlreadyPaid ? 'line-through' : 'none',
+                        '& .MuiChip-label': {
+                          textDecoration: hasAlreadyPaid ? 'line-through' : 'none',
+                          color: hasAlreadyPaid ? 'gray' : 'inherit'
+                        }
+                      }}
                     />
                   );
                 })}
@@ -205,32 +232,19 @@ const ItemsTable: React.FC = () => {
           const isAlreadyPaid = params.row[alreadyPaidFieldName];
           const balance = Number(params.value);
           
-          if (isAlreadyPaid) {
-            // Show with strikethrough and gray color for already paid
-            // Display the actual share amount but with strikethrough
-            const shareAmount = params.row.share_each || 0;
-            return (
-              <Typography 
-                sx={{
-                  color: 'gray',
-                  textDecoration: 'line-through',
-                  fontWeight: 'bold'
-                }}
-              >
-                -{shareAmount.toFixed(2)}
-              </Typography>
-            );
-          } else {
-            // Normal display
-            return (
-              <Typography 
-                color={balance >= 0 ? 'green' : 'red'}
-                fontWeight="bold"
-              >
-                {balance.toFixed(2)}
-              </Typography>
-            );
-          }
+          // Always show the actual running balance
+          // If already paid, show with strikethrough and gray color for visual indication
+          return (
+            <Typography 
+              sx={{
+                color: isAlreadyPaid ? 'gray' : (balance >= 0 ? 'green' : 'red'),
+                textDecoration: isAlreadyPaid ? 'line-through' : 'none',
+                fontWeight: 'bold'
+              }}
+            >
+              {balance.toFixed(2)}
+            </Typography>
+          );
         }
       };
     });
