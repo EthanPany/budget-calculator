@@ -1,6 +1,6 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useCallback } from 'react';
 import { useData } from '../contexts/DataContext';
-import { Box, Typography, Chip } from '@mui/material';
+import { Box, Typography, Chip, useTheme } from '@mui/material';
 import { DataGrid, type GridColDef } from '@mui/x-data-grid';
 import { scaleLinear } from 'd3-scale';
 import { categorize } from '../utils/categorize';
@@ -16,135 +16,269 @@ const categoryIcons = {
   'Miscellaneous': faQuestionCircle,
 };
 
-const personConfig: { [key: string]: { icon: any; color: string } } = {
-  'ethan pan': { icon: faUser, color: '#FFDDC1' },
-  'zac liu': { icon: faUserAstronaut, color: '#D4F1F4' },
-  'jack zhang': { icon: faUserSecret, color: '#F0E68C' },
-  'carl he': { icon: faUserNinja, color: '#C1FFC1' },
-  'betty he': { icon: faUserTie, color: '#E6E6FA' },
+const personConfig: { [key: string]: { icon: any; color: string; darkColor: string } } = {
+  'ethan pan': { icon: faUser, color: '#FFDDC1', darkColor: '#8B4513' },
+  'zac liu': { icon: faUserAstronaut, color: '#D4F1F4', darkColor: '#2F4F4F' },
+  'jack zhang': { icon: faUserSecret, color: '#F0E68C', darkColor: '#8B8000' },
+  'carl he': { icon: faUserNinja, color: '#C1FFC1', darkColor: '#006400' },
+  'betty he': { icon: faUserTie, color: '#E6E6FA', darkColor: '#663399' },
 };
 
 const normalizeName = (name: string) => name.trim().toLowerCase();
 
+// Pre-computed color palettes for better performance
+const DARK_COLORS = {
+  positive: { base: '#4caf50', gradient: { start: [40, 120, 40], end: [0, 255, 0] } },
+  negative: { base: '#f44336', gradient: { start: [120, 40, 40], end: [255, 0, 0] } },
+  neutral: '#555555',
+  gray: '#666666',
+  cost: { start: '#2a2a2a', end: '#ff6b6b' }
+};
+
+const LIGHT_COLORS = {
+  positive: { base: 'green', gradient: { start: [220, 255, 220], end: [0, 150, 0] } },
+  negative: { base: 'red', gradient: { start: [255, 220, 220], end: [150, 0, 0] } },
+  neutral: '#666666',
+  gray: '#999999',
+  cost: { start: '#ffffcc', end: '#ff4444' }
+};
+
+// Optimized color calculation with caching
+const colorCache = new Map<string, string>();
+
+const getGradientColor = (value: number, maxValue: number, isDark: boolean, isPositive: boolean): string => {
+  const cacheKey = `${value}-${maxValue}-${isDark}-${isPositive}`;
+  if (colorCache.has(cacheKey)) {
+    return colorCache.get(cacheKey)!;
+  }
+
+  // Cap the value at maxValue for better color distribution
+  const cappedValue = Math.min(Math.abs(value), maxValue);
+  const intensity = cappedValue / maxValue;
+  const colors = isDark ? DARK_COLORS : LIGHT_COLORS;
+  const gradient = isPositive ? colors.positive.gradient : colors.negative.gradient;
+  
+  const r = Math.round(gradient.start[0] + (gradient.end[0] - gradient.start[0]) * intensity);
+  const g = Math.round(gradient.start[1] + (gradient.end[1] - gradient.start[1]) * intensity);
+  const b = Math.round(gradient.start[2] + (gradient.end[2] - gradient.start[2]) * intensity);
+  
+  const color = `rgb(${Math.max(0, Math.min(255, r))}, ${Math.max(0, Math.min(255, g))}, ${Math.max(0, Math.min(255, b))})`;
+  colorCache.set(cacheKey, color);
+  return color;
+};
+
+// Memoized components for better performance
+const CategoryIcon = React.memo(({ item }: { item: string }) => (
+  <FontAwesomeIcon icon={categoryIcons[categorize(item)] || faQuestionCircle} style={{ marginRight: '8px' }} />
+));
+CategoryIcon.displayName = 'CategoryIcon';
+
+const PersonChip = React.memo(({ 
+  name, 
+  hasStrikethrough, 
+  isDark 
+}: { 
+  name: string; 
+  hasStrikethrough?: boolean; 
+  isDark: boolean; 
+}) => {
+  const trimmedName = name.trim();
+  const config = personConfig[normalizeName(trimmedName)];
+  
+  return (
+    <Chip 
+      icon={config ? <FontAwesomeIcon icon={config.icon} /> : undefined}
+      label={trimmedName}
+      size="small" 
+      sx={{ 
+        backgroundColor: config ? 
+          (isDark ? config.darkColor : config.color) : 
+          (isDark ? '#555555' : '#e0e0e0'),
+        color: isDark ? '#ffffff' : '#000000',
+        textDecoration: hasStrikethrough ? 'line-through' : 'none',
+        '& .MuiChip-label': {
+          textDecoration: hasStrikethrough ? 'line-through' : 'none',
+          color: hasStrikethrough ? 
+            (isDark ? '#888888' : 'gray') : 
+            (isDark ? '#ffffff' : 'inherit')
+        }
+      }}
+    />
+  );
+});
+PersonChip.displayName = 'PersonChip';
+
+const CostCell = React.memo(({ 
+  value, 
+  backgroundColor, 
+  isDark 
+}: { 
+  value: number; 
+  backgroundColor: string; 
+  isDark: boolean; 
+}) => (
+  <Box sx={{
+    width: '100%',
+    height: '100%',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor,
+    fontWeight: 'bold',
+    color: isDark ? '#ffffff' : '#000000',
+  }}>
+    {value.toFixed(2)}
+  </Box>
+));
+CostCell.displayName = 'CostCell';
+
+const BalanceCell = React.memo(({ 
+  balance, 
+  delta, 
+  deltaDisplay, 
+  deltaColor, 
+  isAlreadyPaid, 
+  isDark 
+}: { 
+  balance: number; 
+  delta: number; 
+  deltaDisplay: string; 
+  deltaColor: string; 
+  isAlreadyPaid: boolean; 
+  isDark: boolean; 
+}) => (
+  <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 0.5 }}>
+    <Typography 
+      sx={{
+        color: balance >= 0 ? 
+          (isDark ? '#4caf50' : 'green') : 
+          (isDark ? '#f44336' : 'red'),
+        fontWeight: 'bold',
+        fontSize: '0.9rem'
+      }}
+    >
+      {balance.toFixed(2)}
+    </Typography>
+    <Chip
+      label={deltaDisplay}
+      size="small"
+      sx={{
+        backgroundColor: deltaColor,
+        color: '#ffffff',
+        fontWeight: 'bold',
+        fontSize: '0.7rem',
+        height: '20px',
+        textDecoration: isAlreadyPaid && delta === 0 ? 'line-through' : 'none',
+        '& .MuiChip-label': {
+          px: 1,
+          fontSize: '0.7rem',
+          color: '#ffffff',
+          textDecoration: isAlreadyPaid && delta === 0 ? 'line-through' : 'none'
+        }
+      }}
+    />
+  </Box>
+));
+BalanceCell.displayName = 'BalanceCell';
+
 interface ProcessedRow {
   id: number;
+  rowNumber: number;
   item: string;
   total_cost: number;
   splitters: string;
   payers: string;
-  share_each: number;
-  already_paid: string;
-  [key: string]: any; // For dynamic person balance columns
+  already_paid?: string;
+  [key: string]: any;
 }
 
-const ItemsTable: React.FC = () => {
-  const { enrichedItems, balances, loading, error } = useData();
+const ItemsTable: React.FC = React.memo(() => {
+  const { enrichedItems, balances, loading } = useData();
+  const theme = useTheme();
+  const isDark = theme.palette.mode === 'dark';
 
-  const { columns, rows } = useMemo(() => {
-    if (loading || !enrichedItems.length) return { columns: [], rows: [] };
+  // Memoize color scale calculation
+  const colorScale = useMemo(() => {
+    if (!enrichedItems.length) return null;
+    const costs = enrichedItems.map(i => i.total_cost);
+    return scaleLinear<string>()
+      .domain([Math.min(...costs), Math.max(...costs)])
+      .range(isDark ? [DARK_COLORS.cost.start, DARK_COLORS.cost.end] : [LIGHT_COLORS.cost.start, LIGHT_COLORS.cost.end]);
+  }, [enrichedItems, isDark]);
 
-    // Get all unique people from balances
+  // Memoize processed data
+  const processedData = useMemo(() => {
+    if (loading || !enrichedItems.length) return { processedRows: [], maxDelta: 0 };
+
     const people = balances.map(b => b.name);
     
-    // Initialize running balances for each person
+    // Calculate max delta for color scaling, capped at 500
+    const allDeltas = enrichedItems.flatMap(item => {
+      const cost = Number(item.total_cost);
+      const splitters = (item.splitters || '').toString().split(',').map(s => s.trim()).filter(Boolean);
+      const sharePerPerson = splitters.length > 0 ? cost / splitters.length : 0;
+      return [sharePerPerson, cost]; // Include both individual shares and total costs
+    });
+    
+    const maxDelta = Math.min(Math.max(...allDeltas), 500); // Cap at 500
+
     const runningBalances: { [key: string]: number } = {};
     people.forEach(person => {
       runningBalances[normalizeName(person)] = 0;
     });
 
-    // Calculate color scale for costs
-    const costs = enrichedItems.map(i => i.total_cost);
-    const colorScale = scaleLinear<string>()
-      .domain([Math.min(...costs), Math.max(...costs)])
-      .range(['#ffffcc', '#ff4444']);
-
-    // Process each item to calculate running balances
     const processedRows: ProcessedRow[] = enrichedItems.map((item, index) => {
-      const payerName = (item.payers || '').toString().split(',')[0].trim();
-      const payer = normalizeName(payerName);
-      const splitters = (item.splitters || '').toString().split(',').map(s => s.trim()).filter(Boolean);
-      const alreadyPaidPeople = (item.already_paid || '').toString().split(',').map(s => s.trim()).filter(Boolean);
+      const splitters = (item.splitters || '').split(',').map(s => s.trim()).filter(Boolean);
+      const payers = (item.payers || '').split(',').map(s => s.trim()).filter(Boolean);
+      const alreadyPaidPeople = (item.already_paid || '').split(',').map(s => s.trim()).filter(Boolean);
       const cost = Number(item.total_cost);
-      
-      // Update running balances for this transaction
-      if (splitters.length > 0) {
-        const share = cost / splitters.length;
-        splitters.forEach(splitter => {
-          const normalizedSplitter = normalizeName(splitter);
-          if (runningBalances.hasOwnProperty(normalizedSplitter)) {
-            // Only debit if they haven't already paid
-            if (!alreadyPaidPeople.includes(splitter)) {
-              runningBalances[normalizedSplitter] -= share;
-            }
-            // If they already paid, balance doesn't change (stays same as previous row)
-          }
-        });
-      }
-      
-      // Credit the payer (but only for the amount they actually paid out of pocket)
-      if (payer && runningBalances.hasOwnProperty(payer)) {
-        // Calculate total amount already paid by others
-        let totalAlreadyPaid = 0;
-        if (splitters.length > 0) {
-          const share = cost / splitters.length;
-          alreadyPaidPeople.forEach(person => {
-            if (splitters.includes(person)) {
-              totalAlreadyPaid += share;
-            }
-          });
+      const sharePerPerson = splitters.length > 0 ? cost / splitters.length : 0;
+
+      // Update running balances and track max delta
+      splitters.forEach(splitter => {
+        const normalizedSplitter = normalizeName(splitter);
+        if (!alreadyPaidPeople.includes(splitter)) {
+          runningBalances[normalizedSplitter] -= sharePerPerson;
         }
-        
-        // The payer should only be credited for what they actually paid out of pocket
-        const actualAmountPaid = cost - totalAlreadyPaid;
-        runningBalances[payer] += actualAmountPaid;
-      }
-      
-      // Create a row with current running balances
-      const row: ProcessedRow = {
+      });
+
+      payers.forEach(payer => {
+        const normalizedPayer = normalizeName(payer);
+        const isAlreadyPaid = alreadyPaidPeople.includes(payer);
+        const credit = isAlreadyPaid ? 0 : cost;
+        runningBalances[normalizedPayer] += credit;
+      });
+
+      return {
         id: index,
+        rowNumber: index + 1,
         item: item.item,
-        total_cost: item.total_cost,
-        splitters: item.splitters,
-        payers: item.payers,
-        share_each: item.share_each,
-        already_paid: item.already_paid,
+        total_cost: cost,
+        splitters: item.splitters || '',
+        payers: item.payers || '',
+        already_paid: item.already_paid || '',
+        ...people.reduce((acc, person) => {
+          acc[`${normalizeName(person)}_balance`] = runningBalances[normalizeName(person)];
+          return acc;
+        }, {} as { [key: string]: number })
       };
-
-      // Add current balance for each person
-      people.forEach(person => {
-        const fieldName = `${person.replace(/\s+/g, '')}Balance`; // Remove spaces for field name
-        row[fieldName] = runningBalances[normalizeName(person)];
-        
-        // Add metadata for already paid status
-        const alreadyPaidFieldName = `${person.replace(/\s+/g, '')}AlreadyPaid`;
-        row[alreadyPaidFieldName] = alreadyPaidPeople.includes(person);
-      });
-
-      return row;
     });
 
-    // Calculate delta amounts for gradient coloring
-    const allDeltas: number[] = [];
-    processedRows.forEach((row, index) => {
-      people.forEach(person => {
-        const fieldName = `${person.replace(/\s+/g, '')}Balance`;
-        const currentBalance = Number(row[fieldName]);
-        const previousBalance = index > 0 ? Number(processedRows[index - 1][fieldName]) : 0;
-        const delta = Math.abs(currentBalance - previousBalance);
-        if (delta > 0) allDeltas.push(delta);
-      });
-    });
+    return { processedRows, maxDelta };
+  }, [enrichedItems, balances, loading]);
+
+  // Memoize column definitions
+  const columns = useMemo(() => {
+    if (!processedData.processedRows.length) return [];
+
+    const people = balances.map(b => b.name);
     
-    const maxDelta = Math.max(...allDeltas, 1);
-    const minDelta = Math.min(...allDeltas, 0);
-
-    // Define base columns
     const baseColumns: GridColDef<ProcessedRow>[] = [
       { 
         field: 'rowNumber', 
         headerName: '#', 
-        width: 60,
-        pinned: 'left', // Also freeze the row number column
+        width: 50,
+        pinned: 'left',
         sortable: false,
         renderCell: (params) => (
           <Box sx={{ 
@@ -162,10 +296,10 @@ const ItemsTable: React.FC = () => {
         field: 'item', 
         headerName: 'Item', 
         width: 200,
-        pinned: 'left', // Freeze the first column
+        pinned: 'left',
         renderCell: (params) => (
           <Box sx={{ display: 'flex', alignItems: 'center' }}>
-            <FontAwesomeIcon icon={categoryIcons[categorize(params.value)] || faQuestionCircle} style={{ marginRight: '8px' }} />
+            <CategoryIcon item={params.value} />
             {params.value}
           </Box>
         ),
@@ -174,19 +308,13 @@ const ItemsTable: React.FC = () => {
         field: 'total_cost', 
         headerName: 'Cost', 
         type: 'number', 
-        width: 130,
+        width: 120,
         renderCell: (params) => (
-          <Box sx={{
-            width: '100%',
-            height: '100%',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            backgroundColor: colorScale(Number(params.value)),
-            fontWeight: 'bold',
-          }}>
-            {Number(params.value).toFixed(2)}
-          </Box>
+          <CostCell 
+            value={Number(params.value)}
+            backgroundColor={colorScale ? colorScale(Number(params.value)) : 'transparent'}
+            isDark={isDark}
+          />
         )
       },
       { 
@@ -197,29 +325,21 @@ const ItemsTable: React.FC = () => {
           const splitters = (params.value as string || '').split(',').filter(Boolean);
           const alreadyPaidPeople = (params.row.already_paid || '').split(',').filter(Boolean);
           
+          // Sort splitters alphabetically for consistent positioning
+          const sortedSplitters = [...splitters].sort((a, b) => a.trim().toLowerCase().localeCompare(b.trim().toLowerCase()));
+          
           return (
-            <Box>
+            <Box sx={{ py: 1 }}>
               <Typography variant="body2">{splitters.length} People</Typography>
-              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
-                {splitters.map((name: string) => {
-                  const trimmedName = name.trim();
-                  const config = personConfig[normalizeName(trimmedName)];
-                  const hasAlreadyPaid = alreadyPaidPeople.includes(trimmedName);
-                  
+              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, mt: 0.5 }}>
+                {sortedSplitters.map((name: string) => {
+                  const hasAlreadyPaid = alreadyPaidPeople.includes(name.trim());
                   return (
-                    <Chip 
-                      key={trimmedName}
-                      icon={config ? <FontAwesomeIcon icon={config.icon} /> : undefined}
-                      label={trimmedName}
-                      size="small" 
-                      sx={{ 
-                        backgroundColor: config ? config.color : undefined,
-                        textDecoration: hasAlreadyPaid ? 'line-through' : 'none',
-                        '& .MuiChip-label': {
-                          textDecoration: hasAlreadyPaid ? 'line-through' : 'none',
-                          color: hasAlreadyPaid ? 'gray' : 'inherit'
-                        }
-                      }}
+                    <PersonChip 
+                      key={name.trim()}
+                      name={name}
+                      hasStrikethrough={hasAlreadyPaid}
+                      isDark={isDark}
                     />
                   );
                 })}
@@ -231,146 +351,100 @@ const ItemsTable: React.FC = () => {
       { 
         field: 'payers', 
         headerName: 'Paid By', 
-        width: 150,
+        width: 120,
         renderCell: (params) => {
           const payerName = (params.value as string || '').split(',')[0].trim();
           if (!payerName) return null;
-          const config = personConfig[normalizeName(payerName)];
+          
           return (
             <Box>
               <Typography variant="body2">1 Person</Typography>
-              <Chip 
-                icon={config ? <FontAwesomeIcon icon={config.icon} /> : undefined}
-                label={payerName} 
-                size="small" 
-                sx={{ backgroundColor: config ? config.color : undefined }}
-              />
+              <PersonChip name={payerName} isDark={isDark} />
             </Box>
           );
         }
       },
     ];
 
-    // Add balance columns for each person
     const balanceColumns: GridColDef<ProcessedRow>[] = people.map(person => {
-      const fieldName = `${person.replace(/\s+/g, '')}Balance`; // Remove spaces for field name
-      const alreadyPaidFieldName = `${person.replace(/\s+/g, '')}AlreadyPaid`;
-      
+      const normalizedPerson = normalizeName(person);
       return {
-        field: fieldName,
+        field: `${normalizedPerson}_balance`,
         headerName: `${person}'s Balance`,
-        type: 'number',
         width: 150,
+        type: 'number',
         renderCell: (params) => {
-          const isAlreadyPaid = params.row[alreadyPaidFieldName];
-          const balance = Number(params.value);
-          
-          // Calculate the delta for this specific row
+          const balance = Number(params.value) || 0;
           const currentRowIndex = params.row.id;
-          const previousBalance = currentRowIndex > 0 ? 
-            Number(processedRows[currentRowIndex - 1][fieldName]) : 0;
-          const delta = balance - previousBalance;
-          const deltaAbs = Math.abs(delta);
+          const prevBalance = currentRowIndex === 0 ? 0 : 
+            Number(processedData.processedRows[currentRowIndex - 1][`${normalizedPerson}_balance`]) || 0;
+          const delta = balance - prevBalance;
           
-          // Calculate gradient intensity based on amount (0-1 scale)
-          const intensity = deltaAbs > 0 ? Math.min(deltaAbs / (maxDelta * 0.7), 1) : 0;
+          const alreadyPaidPeople = (params.row.already_paid || '').split(',').map((s: string) => s.trim()).filter(Boolean);
+          const isAlreadyPaid = alreadyPaidPeople.some((name: string) => normalizeName(name) === normalizedPerson);
           
-          // Determine delta display and colors
           let deltaDisplay: string;
           let deltaColor: string;
           
           if (isAlreadyPaid && delta === 0) {
-            // Show the amount they would have paid (their share) with strikethrough
             const splitters = (params.row.splitters || '').toString().split(',').map(s => s.trim()).filter(Boolean);
             const cost = Number(params.row.total_cost);
             const share = splitters.length > 0 ? cost / splitters.length : 0;
             deltaDisplay = `-${share.toFixed(2)}`;
-            deltaColor = '#999'; // Gray for already paid
+            deltaColor = isDark ? DARK_COLORS.gray : LIGHT_COLORS.gray;
           } else {
-            // Normal delta display with gradient coloring
             deltaDisplay = delta === 0 ? '0' : (delta > 0 ? `+${delta.toFixed(2)}` : delta.toFixed(2));
             
             if (delta === 0) {
-              deltaColor = '#666';
-            } else if (delta > 0) {
-              // Green gradient - light for small amounts, dark/vibrant for large amounts
-              const lightness = Math.round(220 - (120 * intensity)); // 220 (very light green) to 100 (dark green)
-              deltaColor = `rgb(${Math.max(0, lightness - 100)}, ${Math.min(255, 150 + (105 * intensity))}, ${Math.max(0, lightness - 100)})`;
+              deltaColor = isDark ? DARK_COLORS.neutral : LIGHT_COLORS.neutral;
             } else {
-              // Red gradient - light for small amounts, dark/vibrant for large amounts
-              const lightness = Math.round(220 - (120 * intensity)); // 220 (very light red) to 100 (dark red)
-              deltaColor = `rgb(${Math.min(255, 150 + (105 * intensity))}, ${Math.max(0, lightness - 100)}, ${Math.max(0, lightness - 100)})`;
+              deltaColor = getGradientColor(delta, processedData.maxDelta, isDark, delta > 0);
             }
           }
           
-          // Always show the actual running balance without strikethrough
           return (
-            <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 0.5 }}>
-              <Typography 
-                sx={{
-                  color: balance >= 0 ? 'green' : 'red',
-                  fontWeight: 'bold',
-                  fontSize: '0.9rem'
-                }}
-              >
-                {balance.toFixed(2)}
-              </Typography>
-              <Chip
-                label={deltaDisplay}
-                size="small"
-                sx={{
-                  backgroundColor: deltaColor,
-                  color: 'white',
-                  fontWeight: 'bold',
-                  fontSize: '0.7rem',
-                  height: '20px',
-                  textDecoration: isAlreadyPaid && delta === 0 ? 'line-through' : 'none',
-                  '& .MuiChip-label': {
-                    px: 1,
-                    fontSize: '0.7rem',
-                    textDecoration: isAlreadyPaid && delta === 0 ? 'line-through' : 'none'
-                  }
-                }}
-              />
-            </Box>
+            <BalanceCell 
+              balance={balance}
+              delta={delta}
+              deltaDisplay={deltaDisplay}
+              deltaColor={deltaColor}
+              isAlreadyPaid={isAlreadyPaid}
+              isDark={isDark}
+            />
           );
         }
       };
     });
 
-    return { 
-      columns: [...baseColumns, ...balanceColumns], 
-      rows: processedRows 
-    };
-  }, [enrichedItems, balances, loading]);
+    return [...baseColumns, ...balanceColumns];
+  }, [balances, processedData, colorScale, isDark]);
 
   if (loading) return <p>Loading items...</p>;
-  if (error) return <p>Error loading items: {error}</p>;
 
   return (
-    <Box sx={{ 
-      height: '100%', 
-      width: '100%', 
-      // minWidth: '1400px', // Ensure minimum width to show all columns
-      overflow: 'auto' // Allow scrolling if needed
-    }}>
-      <DataGrid
-        rows={rows}
+    <Box sx={{ height: '600px', width: '100%', minWidth: '1400px' }}>
+      <DataGrid 
+        rows={processedData.processedRows}
         columns={columns}
-        pageSizeOptions={[10, 25, 50, 100]}
-        rowHeight={80}
+        pageSizeOptions={[25, 50, 100]}
         initialState={{
           pagination: { paginationModel: { pageSize: 100 } },
         }}
+        disableRowSelectionOnClick
+        rowHeight={80}
         sx={{
-          '& .MuiDataGrid-root': {
-            minWidth: '1400px' // Ensure DataGrid itself has minimum width
-          }
+          '& .MuiDataGrid-columnHeaders': {
+            backgroundColor: 'background.paper',
+          },
+          '& .MuiDataGrid-cell': {
+            borderColor: 'divider',
+          },
         }}
       />
     </Box>
   );
-};
+});
+ItemsTable.displayName = 'ItemsTable';
 
 export default ItemsTable;
 

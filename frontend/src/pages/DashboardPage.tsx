@@ -31,7 +31,7 @@ const DashboardPage: React.FC = () => {
           <Card sx={{ height: '100%' }}>
             <CardContent>
               <Typography variant="h5" component="h2" gutterBottom>
-                Net Balances
+                💰 Net Balances
               </Typography>
               <BalancesTable />
             </CardContent>
@@ -42,7 +42,7 @@ const DashboardPage: React.FC = () => {
           <Card sx={{ height: '100%' }}>
             <CardContent>
               <Typography variant="h5" component="h2" gutterBottom>
-                Balances Chart
+                📊 Balances Chart
               </Typography>
               <BalancesChart />
             </CardContent>
@@ -53,7 +53,7 @@ const DashboardPage: React.FC = () => {
           <Card>
             <CardContent>
               <Typography variant="h5" component="h2" gutterBottom>
-                Spending by Category
+                🥧 Spending by Category
               </Typography>
               <SpendingChart />
             </CardContent>
@@ -64,7 +64,7 @@ const DashboardPage: React.FC = () => {
           <Card>
             <CardContent>
               <Typography variant="h5" component="h2" gutterBottom>
-                Items
+                📋 Items
               </Typography>
               <ItemsTable />
             </CardContent>
