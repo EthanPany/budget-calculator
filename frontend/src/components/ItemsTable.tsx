@@ -232,18 +232,46 @@ const ItemsTable: React.FC = () => {
           const isAlreadyPaid = params.row[alreadyPaidFieldName];
           const balance = Number(params.value);
           
+          // Calculate the delta for this specific row
+          const currentRowIndex = params.row.id;
+          const previousBalance = currentRowIndex > 0 ? 
+            Number(processedRows[currentRowIndex - 1][fieldName]) : 0;
+          const delta = balance - previousBalance;
+          
+          // Determine delta display
+          const deltaDisplay = delta === 0 ? '0' : (delta > 0 ? `+${delta.toFixed(2)}` : delta.toFixed(2));
+          const deltaColor = delta === 0 ? '#666' : (delta > 0 ? '#4caf50' : '#f44336');
+          
           // Always show the actual running balance
           // If already paid, show with strikethrough and gray color for visual indication
           return (
-            <Typography 
-              sx={{
-                color: isAlreadyPaid ? 'gray' : (balance >= 0 ? 'green' : 'red'),
-                textDecoration: isAlreadyPaid ? 'line-through' : 'none',
-                fontWeight: 'bold'
-              }}
-            >
-              {balance.toFixed(2)}
-            </Typography>
+            <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 0.5 }}>
+              <Typography 
+                sx={{
+                  color: isAlreadyPaid ? 'gray' : (balance >= 0 ? 'green' : 'red'),
+                  textDecoration: isAlreadyPaid ? 'line-through' : 'none',
+                  fontWeight: 'bold',
+                  fontSize: '0.9rem'
+                }}
+              >
+                {balance.toFixed(2)}
+              </Typography>
+              <Chip
+                label={deltaDisplay}
+                size="small"
+                sx={{
+                  backgroundColor: deltaColor,
+                  color: 'white',
+                  fontWeight: 'bold',
+                  fontSize: '0.7rem',
+                  height: '20px',
+                  '& .MuiChip-label': {
+                    px: 1,
+                    fontSize: '0.7rem'
+                  }
+                }}
+              />
+            </Box>
           );
         }
       };
