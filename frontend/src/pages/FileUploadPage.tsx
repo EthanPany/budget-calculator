@@ -1,22 +1,26 @@
 import React, { useCallback } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { useNavigate } from 'react-router-dom';
-import { Box, Typography, Paper, Button } from '@mui/material';
+import { Box, Typography, Paper } from '@mui/material';
 import UploadFileIcon from '@mui/icons-material/UploadFile';
+import { useData } from '../contexts/DataContext';
 
 const FileUploadPage: React.FC = () => {
   const navigate = useNavigate();
+  const { processCsv } = useData();
 
   const onDrop = useCallback((acceptedFiles: File[]) => {
-    console.log(acceptedFiles);
-    // Here you would handle the file upload logic
-    // For now, we'll just navigate to the dashboard
-    navigate('/dashboard');
-  }, [navigate]);
+    if (acceptedFiles.length > 0) {
+      const file = acceptedFiles[0];
+      processCsv(file);
+      navigate('/dashboard');
+    }
+  }, [processCsv, navigate]);
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
     accept: { 'text/csv': ['.csv'] },
+    multiple: false,
   });
 
   return (
@@ -52,18 +56,11 @@ const FileUploadPage: React.FC = () => {
         <input {...getInputProps()} />
         <UploadFileIcon sx={{ fontSize: 80, mb: 2 }} />
         {isDragActive ? (
-          <Typography variant="h6">Drop the files here ...</Typography>
+          <Typography variant="h6">Drop the file here ...</Typography>
         ) : (
-          <Typography variant="h6">Drag 'n' drop some files here, or click to select files</Typography>
+          <Typography variant="h6">Drag 'n' drop a CSV file here, or click to select a file</Typography>
         )}
       </Paper>
-      <Button
-        variant="contained"
-        sx={{ mt: 4 }}
-        onClick={() => navigate('/dashboard')}
-      >
-        Go to Dashboard
-      </Button>
     </Box>
   );
 };

@@ -1,35 +1,33 @@
 import React from 'react';
-import { useCsv } from '../hooks/useCsv';
+import { useData } from '../contexts/DataContext';
 import type { Balance } from '../types';
 import { Typography } from '@mui/material';
 import { DataGrid, type GridColDef } from '@mui/x-data-grid';
 
 const columns: GridColDef[] = [
-  { field: 'name', headerName: 'Name', width: 150 },
-  { field: 'net_balance', headerName: 'Net Balance', type: 'number', width: 150 },
+  { field: 'name', headerName: 'Name', flex: 1 },
+  { field: 'net_balance', headerName: 'Net Balance', type: 'number', flex: 1 },
 ];
 
 const BalancesTable: React.FC = () => {
-  const { data, loading, error } = useCsv<Balance>('balances.csv');
+  const { balances, loading, error } = useData();
 
-  if (loading) return <p>Loading table...</p>;
-  if (error) return <p>Error loading table data: {error.message}</p>;
+  if (loading) return <p>Calculating balances...</p>;
+  if (error) return <p>Error calculating balances: {error}</p>;
 
   // Ensure every row has a unique 'id'
-  const rows = data.map((row, index) => ({
+  const rows = balances.map((row, index) => ({
     ...row,
-    id: row.id || index,
+    id: row.name || index,
   }));
 
   return (
-    <div style={{ height: 400, width: '100%' }}>
-      <Typography variant="h4" component="h2" gutterBottom>
-        Balances
-      </Typography>
+    <div style={{ height: '100%', width: '100%' }}>
       <DataGrid
         rows={rows}
         columns={columns}
-        pageSizeOptions={[5, 10]}
+        pageSizeOptions={[10, 25, 50]}
+        autoHeight
       />
     </div>
   );

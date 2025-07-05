@@ -1,18 +1,28 @@
-export interface Item {
-  '#': number;
-  'Item': string;
-  'Cost': number;
-  'Category': string;
-  'Date': string;
-  'Split By': string;
-  'Paid By': string;
+export interface RawItem {
+  Checkbox: string;
+  Item: string;
+  'Total Paid': string;
+  Person: string;
+  Note: string;
+  'Pay by': string;
+  'Created time': string;
   'Already paid': string;
-  [key: string]: string | number;
+}
+
+export interface EnrichedItem {
+  id?: number;
+  item: string;
+  total_cost: number;
+  num_splitters: number;
+  splitters: string;
+  num_payers: number;
+  payers: string;
+  share_each: number;
 }
 
 export interface Balance {
-  id: string;
+  id?: string;
   name: string;
-  netBalance: number;
+  net_balance: number;
 }
 

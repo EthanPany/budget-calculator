@@ -1,34 +1,10 @@
-export interface RawItem {
-  'Checkbox': string;
-  'Item': string;
-  'Total Paid': string;
-  'Person': string;
-  'Note': string;
-  'Pay by': string;
-  'Created time': string;
-  'Already paid': string;
-}
-
-export interface EnrichedItem {
-  item: string;
-  total_cost: number;
-  num_splitters: number;
-  splitters: string;
-  num_payers: number;
-  payers: string;
-  share_each: number;
-}
-
-export interface Balance {
-  name: string;
-  net_balance: number;
-}
+import type { RawItem, EnrichedItem, Balance } from '../types';
 
 export const parseMoney = (moneyStr: string): number => {
   if (typeof moneyStr !== 'string') {
     return 0.0;
   }
-  const valueStr = moneyStr.replace(/[^\\d.]/g, '');
+  const valueStr = moneyStr.replace(/[^\d.]/g, '');
   if (!valueStr) {
     return 0.0;
   }

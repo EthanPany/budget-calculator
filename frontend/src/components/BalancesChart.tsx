@@ -1,36 +1,29 @@
 import React from 'react';
-import { useCsv } from '../hooks/useCsv';
-import type { Balance } from '../types';
+import { useData } from '../contexts/DataContext';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
-import { Typography } from '@mui/material';
 
 const BalancesChart: React.FC = () => {
-  const { data, loading, error } = useCsv<Balance>('balances.csv');
+  const { balances, loading, error } = useData();
 
   if (loading) return <p>Loading chart...</p>;
-  if (error) return <p>Error loading chart data: {error.message}</p>;
+  if (error) return <p>Error loading chart data: {error}</p>;
 
   return (
-    <>
-      <Typography variant="h4" component="h2" gutterBottom>
-        Balances Chart
-      </Typography>
-      <ResponsiveContainer width="100%" height={300}>
-        <BarChart
-          data={data}
-          margin={{
-            top: 5, right: 30, left: 20, bottom: 5,
-          }}
-        >
-          <CartesianGrid strokeDasharray="3 3" />
-          <XAxis dataKey="name" />
-          <YAxis />
-          <Tooltip />
-          <Legend />
-          <Bar dataKey="net_balance" fill="#8884d8" />
-        </BarChart>
-      </ResponsiveContainer>
-    </>
+    <ResponsiveContainer width="100%" height={300}>
+      <BarChart
+        data={balances}
+        margin={{
+          top: 5, right: 30, left: 20, bottom: 5,
+        }}
+      >
+        <CartesianGrid strokeDasharray="3 3" />
+        <XAxis dataKey="name" />
+        <YAxis />
+        <Tooltip />
+        <Legend />
+        <Bar dataKey="net_balance" name="Net Balance" fill="#8884d8" />
+      </BarChart>
+    </ResponsiveContainer>
   );
 };
 
