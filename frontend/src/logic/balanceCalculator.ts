@@ -48,13 +48,22 @@ export const calculateBalances = (data: RawItem[]): { enrichedItems: EnrichedIte
       continue;
     }
 
-    // Debit each splitter
+    // Parse already paid people
+    const alreadyPaidPeople = splitPeople(row['Already paid'] || '');
+    
+    // Calculate share per person
     const share = cost / splitters.length;
+    
+    // Debit each splitter (but not those who already paid)
     for (const person of splitters) {
-      balancesMap.set(person, (balancesMap.get(person) || 0) - share);
+      if (!alreadyPaidPeople.includes(person)) {
+        // Person still owes their share
+        balancesMap.set(person, (balancesMap.get(person) || 0) - share);
+      }
+      // If person already paid, their balance change is 0 (no debit)
     }
 
-    // Credit each payer
+    // Credit each payer (they paid the full amount)
     const credit = cost / payers.length;
     for (const person of payers) {
       balancesMap.set(person, (balancesMap.get(person) || 0) + credit);
@@ -67,7 +76,8 @@ export const calculateBalances = (data: RawItem[]): { enrichedItems: EnrichedIte
       splitters: splitters.join(','),
       num_payers: payers.length,
       payers: payers.join(','),
-      share_each: share
+      share_each: share,
+      already_paid: alreadyPaidPeople.join(',') // Add this field to track who already paid
     });
   }
 

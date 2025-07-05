@@ -18,6 +18,7 @@ export interface EnrichedItem {
   num_payers: number;
   payers: string;
   share_each: number;
+  already_paid?: string;
 }
 
 export interface Balance {

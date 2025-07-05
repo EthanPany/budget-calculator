@@ -63,6 +63,7 @@ const ItemsTable: React.FC = () => {
       const payerName = (item.payers || '').toString().split(',')[0].trim();
       const payer = normalizeName(payerName);
       const splitters = (item.splitters || '').toString().split(',').map(s => s.trim()).filter(Boolean);
+      const alreadyPaidPeople = (item.already_paid || '').toString().split(',').map(s => s.trim()).filter(Boolean);
       const cost = Number(item.total_cost);
       
       // Update running balances for this transaction
@@ -71,7 +72,11 @@ const ItemsTable: React.FC = () => {
         splitters.forEach(splitter => {
           const normalizedSplitter = normalizeName(splitter);
           if (runningBalances.hasOwnProperty(normalizedSplitter)) {
-            runningBalances[normalizedSplitter] -= share;
+            // Only debit if they haven't already paid
+            if (!alreadyPaidPeople.includes(splitter)) {
+              runningBalances[normalizedSplitter] -= share;
+            }
+            // If they already paid, balance doesn't change (stays same)
           }
         });
       }
@@ -95,6 +100,10 @@ const ItemsTable: React.FC = () => {
       people.forEach(person => {
         const fieldName = `${person.replace(/\s+/g, '')}Balance`; // Remove spaces for field name
         row[fieldName] = runningBalances[normalizeName(person)];
+        
+        // Add metadata for already paid status
+        const alreadyPaidFieldName = `${person.replace(/\s+/g, '')}AlreadyPaid`;
+        row[alreadyPaidFieldName] = alreadyPaidPeople.includes(person);
       });
 
       return row;
@@ -185,19 +194,44 @@ const ItemsTable: React.FC = () => {
     // Add balance columns for each person
     const balanceColumns: GridColDef<ProcessedRow>[] = people.map(person => {
       const fieldName = `${person.replace(/\s+/g, '')}Balance`; // Remove spaces for field name
+      const alreadyPaidFieldName = `${person.replace(/\s+/g, '')}AlreadyPaid`;
+      
       return {
         field: fieldName,
         headerName: `${person}'s Balance`,
         type: 'number',
         width: 150,
-        renderCell: (params) => (
-          <Typography 
-            color={Number(params.value) >= 0 ? 'green' : 'red'}
-            fontWeight="bold"
-          >
-            {Number(params.value).toFixed(2)}
-          </Typography>
-        )
+        renderCell: (params) => {
+          const isAlreadyPaid = params.row[alreadyPaidFieldName];
+          const balance = Number(params.value);
+          
+          if (isAlreadyPaid) {
+            // Show with strikethrough and gray color for already paid
+            // Display the actual share amount but with strikethrough
+            const shareAmount = params.row.share_each || 0;
+            return (
+              <Typography 
+                sx={{
+                  color: 'gray',
+                  textDecoration: 'line-through',
+                  fontWeight: 'bold'
+                }}
+              >
+                -{shareAmount.toFixed(2)}
+              </Typography>
+            );
+          } else {
+            // Normal display
+            return (
+              <Typography 
+                color={balance >= 0 ? 'green' : 'red'}
+                fontWeight="bold"
+              >
+                {balance.toFixed(2)}
+              </Typography>
+            );
+          }
+        }
       };
     });
 
