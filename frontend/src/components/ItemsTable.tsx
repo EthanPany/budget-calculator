@@ -41,8 +41,7 @@ const ItemsTable: React.FC = () => {
   const { enrichedItems, balances, loading, error } = useData();
 
   const { columns, rows } = useMemo(() => {
-    if (loading) return { columns: [], rows: [] };
-    if (!enrichedItems.length || !balances.length) return { columns: [], rows: [] };
+    if (loading || !enrichedItems.length) return { columns: [], rows: [] };
 
     // Get all unique people from balances
     const people = balances.map(b => b.name);
@@ -124,12 +123,46 @@ const ItemsTable: React.FC = () => {
       return row;
     });
 
+    // Calculate delta amounts for gradient coloring
+    const allDeltas: number[] = [];
+    processedRows.forEach((row, index) => {
+      people.forEach(person => {
+        const fieldName = `${person.replace(/\s+/g, '')}Balance`;
+        const currentBalance = Number(row[fieldName]);
+        const previousBalance = index > 0 ? Number(processedRows[index - 1][fieldName]) : 0;
+        const delta = Math.abs(currentBalance - previousBalance);
+        if (delta > 0) allDeltas.push(delta);
+      });
+    });
+    
+    const maxDelta = Math.max(...allDeltas, 1);
+    const minDelta = Math.min(...allDeltas, 0);
+
     // Define base columns
     const baseColumns: GridColDef<ProcessedRow>[] = [
-      {
-        field: 'item',
-        headerName: 'Item',
-        width: 250,
+      { 
+        field: 'rowNumber', 
+        headerName: '#', 
+        width: 60,
+        pinned: 'left', // Also freeze the row number column
+        sortable: false,
+        renderCell: (params) => (
+          <Box sx={{ 
+            display: 'flex', 
+            alignItems: 'center', 
+            justifyContent: 'center',
+            fontWeight: 'bold',
+            color: 'text.secondary'
+          }}>
+            {params.row.id + 1}
+          </Box>
+        ),
+      },
+      { 
+        field: 'item', 
+        headerName: 'Item', 
+        width: 200,
+        pinned: 'left', // Freeze the first column
         renderCell: (params) => (
           <Box sx={{ display: 'flex', alignItems: 'center' }}>
             <FontAwesomeIcon icon={categoryIcons[categorize(params.value)] || faQuestionCircle} style={{ marginRight: '8px' }} />
@@ -237,19 +270,45 @@ const ItemsTable: React.FC = () => {
           const previousBalance = currentRowIndex > 0 ? 
             Number(processedRows[currentRowIndex - 1][fieldName]) : 0;
           const delta = balance - previousBalance;
+          const deltaAbs = Math.abs(delta);
           
-          // Determine delta display
-          const deltaDisplay = delta === 0 ? '0' : (delta > 0 ? `+${delta.toFixed(2)}` : delta.toFixed(2));
-          const deltaColor = delta === 0 ? '#666' : (delta > 0 ? '#4caf50' : '#f44336');
+          // Calculate gradient intensity based on amount (0-1 scale)
+          const intensity = deltaAbs > 0 ? Math.min(deltaAbs / (maxDelta * 0.7), 1) : 0;
           
-          // Always show the actual running balance
-          // If already paid, show with strikethrough and gray color for visual indication
+          // Determine delta display and colors
+          let deltaDisplay: string;
+          let deltaColor: string;
+          
+          if (isAlreadyPaid && delta === 0) {
+            // Show the amount they would have paid (their share) with strikethrough
+            const splitters = (params.row.splitters || '').toString().split(',').map(s => s.trim()).filter(Boolean);
+            const cost = Number(params.row.total_cost);
+            const share = splitters.length > 0 ? cost / splitters.length : 0;
+            deltaDisplay = `-${share.toFixed(2)}`;
+            deltaColor = '#999'; // Gray for already paid
+          } else {
+            // Normal delta display with gradient coloring
+            deltaDisplay = delta === 0 ? '0' : (delta > 0 ? `+${delta.toFixed(2)}` : delta.toFixed(2));
+            
+            if (delta === 0) {
+              deltaColor = '#666';
+            } else if (delta > 0) {
+              // Green gradient - light for small amounts, dark/vibrant for large amounts
+              const lightness = Math.round(220 - (120 * intensity)); // 220 (very light green) to 100 (dark green)
+              deltaColor = `rgb(${Math.max(0, lightness - 100)}, ${Math.min(255, 150 + (105 * intensity))}, ${Math.max(0, lightness - 100)})`;
+            } else {
+              // Red gradient - light for small amounts, dark/vibrant for large amounts
+              const lightness = Math.round(220 - (120 * intensity)); // 220 (very light red) to 100 (dark red)
+              deltaColor = `rgb(${Math.min(255, 150 + (105 * intensity))}, ${Math.max(0, lightness - 100)}, ${Math.max(0, lightness - 100)})`;
+            }
+          }
+          
+          // Always show the actual running balance without strikethrough
           return (
             <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 0.5 }}>
               <Typography 
                 sx={{
-                  color: isAlreadyPaid ? 'gray' : (balance >= 0 ? 'green' : 'red'),
-                  textDecoration: isAlreadyPaid ? 'line-through' : 'none',
+                  color: balance >= 0 ? 'green' : 'red',
                   fontWeight: 'bold',
                   fontSize: '0.9rem'
                 }}
@@ -265,9 +324,11 @@ const ItemsTable: React.FC = () => {
                   fontWeight: 'bold',
                   fontSize: '0.7rem',
                   height: '20px',
+                  textDecoration: isAlreadyPaid && delta === 0 ? 'line-through' : 'none',
                   '& .MuiChip-label': {
                     px: 1,
-                    fontSize: '0.7rem'
+                    fontSize: '0.7rem',
+                    textDecoration: isAlreadyPaid && delta === 0 ? 'line-through' : 'none'
                   }
                 }}
               />
@@ -287,7 +348,12 @@ const ItemsTable: React.FC = () => {
   if (error) return <p>Error loading items: {error}</p>;
 
   return (
-    <Box sx={{ height: 800, width: '100%' }}>
+    <Box sx={{ 
+      height: '100%', 
+      width: '100%', 
+      // minWidth: '1400px', // Ensure minimum width to show all columns
+      overflow: 'auto' // Allow scrolling if needed
+    }}>
       <DataGrid
         rows={rows}
         columns={columns}
@@ -295,6 +361,11 @@ const ItemsTable: React.FC = () => {
         rowHeight={80}
         initialState={{
           pagination: { paginationModel: { pageSize: 100 } },
+        }}
+        sx={{
+          '& .MuiDataGrid-root': {
+            minWidth: '1400px' // Ensure DataGrid itself has minimum width
+          }
         }}
       />
     </Box>

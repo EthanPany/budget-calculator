@@ -9,7 +9,16 @@ import ThemeToggleButton from '../components/ThemeToggleButton';
 
 const DashboardPage: React.FC = () => {
   return (
-    <Container maxWidth="xl" sx={{ mt: 4, mb: 4 }}>
+    <Container 
+      maxWidth={false} 
+      sx={{ 
+        mt: 4, 
+        mb: 4, 
+        px: 3, // Add horizontal padding
+        maxWidth: '1800px', // Set a larger custom max width
+        margin: '0 auto' // Center the container
+      }}
+    >
       <Grid container spacing={4}>
         <Grid size={12} sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
           <Typography variant="h2" component="h1">
