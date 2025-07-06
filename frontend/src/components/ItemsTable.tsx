@@ -1,12 +1,11 @@
-import React, { useMemo, useCallback } from 'react';
+import React, { useMemo } from 'react';
 import { useData } from '../contexts/DataContext';
 import { Box, Typography, Chip, useTheme, Dialog, DialogTitle, DialogContent, DialogActions, Button } from '@mui/material';
 import { DataGrid, type GridColDef } from '@mui/x-data-grid';
-import type { GridRenderCellParams } from '@mui/x-data-grid';
 import { scaleLinear } from 'd3-scale';
 import { categorize } from '../utils/categorize';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faUtensils, faHotel, faCar, faSailboat, faQuestionCircle, faBed, faGamepad, faPlane } from '@fortawesome/free-solid-svg-icons';
+import { faUtensils, faHotel, faCar, faSailboat, faQuestionCircle } from '@fortawesome/free-solid-svg-icons';
 import { faUser, faUserAstronaut, faUserSecret, faUserNinja, faUserTie } from '@fortawesome/free-solid-svg-icons';
 
 const categoryIcons = {
@@ -311,7 +310,7 @@ const ItemsTable: React.FC = React.memo(() => {
         field: 'rowNumber', 
         headerName: '#', 
         width: 50,
-        pinned: 'left',
+        // pinned: 'left', // Remove pinned as it's not supported in this version
         sortable: false,
         renderCell: (params) => (
           <Box sx={{ 
@@ -325,11 +324,11 @@ const ItemsTable: React.FC = React.memo(() => {
           </Box>
         ),
       },
-    {
-      field: 'item',
-      headerName: 'Item',
+          { 
+        field: 'item', 
+        headerName: 'Item', 
         width: 200,
-        pinned: 'left',
+        // pinned: 'left', // Remove pinned as it's not supported in this version
       renderCell: (params) => (
           <Box 
             sx={{ 

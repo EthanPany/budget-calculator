@@ -1,7 +1,5 @@
 import React from 'react';
 import { useData } from '../contexts/DataContext';
-import type { Balance } from '../types';
-import { Typography } from '@mui/material';
 import { DataGrid, type GridColDef } from '@mui/x-data-grid';
 
 const columns: GridColDef[] = [

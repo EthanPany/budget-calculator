@@ -92,27 +92,24 @@ const createDarkTheme = () => createTheme({
         },
       },
     },
-    MuiDataGrid: {
-      styleOverrides: {
-        root: {
-          backgroundColor: '#1a1a1a',
-          // Remove transition animations
-          '& .MuiDataGrid-cell': {
-            borderColor: '#333333',
-            // Remove transition animations
-          },
-          '& .MuiDataGrid-columnHeader': {
-            backgroundColor: '#2a2a2a',
-            color: '#ffffff',
-            borderColor: '#333333',
-            // Remove transition animations
-          },
-          '& .MuiDataGrid-row:hover': {
-            backgroundColor: '#252525',
-          },
-        },
-      },
-    },
+    // MuiDataGrid: { // Removed - not available in this MUI version
+    //   styleOverrides: {
+    //     root: {
+    //       backgroundColor: '#1a1a1a',
+    //       '& .MuiDataGrid-cell': {
+    //         borderColor: '#333333',
+    //       },
+    //       '& .MuiDataGrid-columnHeader': {
+    //         backgroundColor: '#2a2a2a',
+    //         color: '#ffffff',
+    //         borderColor: '#333333',
+    //       },
+    //       '& .MuiDataGrid-row:hover': {
+    //         backgroundColor: '#252525',
+    //       },
+    //     },
+    //   },
+    // },
     MuiCard: {
       styleOverrides: {
         root: {
@@ -172,25 +169,22 @@ const createLightTheme = () => createTheme({
         },
       },
     },
-    MuiDataGrid: {
-      styleOverrides: {
-        root: {
-          // Remove transition animations
-          '& .MuiDataGrid-cell': {
-            borderColor: '#e0e0e0',
-            // Remove transition animations
-          },
-          '& .MuiDataGrid-columnHeader': {
-            backgroundColor: '#f5f5f5',
-            borderColor: '#e0e0e0',
-            // Remove transition animations
-          },
-          '& .MuiDataGrid-row:hover': {
-            backgroundColor: '#f9f9f9',
-          },
-        },
-      },
-    },
+    // MuiDataGrid: { // Removed - not available in this MUI version
+    //   styleOverrides: {
+    //     root: {
+    //       '& .MuiDataGrid-cell': {
+    //         borderColor: '#e0e0e0',
+    //       },
+    //       '& .MuiDataGrid-columnHeader': {
+    //         backgroundColor: '#f5f5f5',
+    //         borderColor: '#e0e0e0',
+    //       },
+    //       '& .MuiDataGrid-row:hover': {
+    //         backgroundColor: '#f9f9f9',
+    //       },
+    //     },
+    //   },
+    // },
     MuiCard: {
       styleOverrides: {
         root: {
