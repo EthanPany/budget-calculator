@@ -1,0 +1,4 @@
+Item,Total Paid,Person,Pay by,Note,Paid by,Created time,Checkbox
+"Test Restaurant","$50","Alice,Bob","Alice","Test dinner","","2024-01-01",""
+"Test Gas","$30","Alice,Bob","Bob","Test fuel","","2024-01-02",""
+"Test Hotel","$200","Alice,Bob","Alice","Test accommodation","","2024-01-03","" 
