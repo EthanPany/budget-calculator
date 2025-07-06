@@ -1,15 +1,14 @@
 ﻿Checkbox,Item,Total Paid,Person,Note,Pay by,Created time,Already paid
-No,SD晚饭+27Fog harbor,$210.00,"Carl He, Betty He, Zac liu",,Zac liu,"June 28, 2025 1:36 AM",
-No,Car rental,$212.09,"Ethan pan, Zac liu, Jack Zhang, Carl He, Betty He",,Ethan pan,"June 1, 2025 1:46 AM",
-No,Camp SIde,$144.48,"Ethan pan, Zac liu, Jack Zhang, Carl He, Betty He",,Ethan pan,"June 1, 2025 1:46 AM",
-No,SD Hotel,"$1,759.65","Zac liu, Jack Zhang, Carl He, Betty He",,Betty He,"June 1, 2025 1:46 AM","Carl He, Zac liu"
-No,San Jose Hotel,$422.00,"Betty He, Zac liu, Jack Zhang, Ethan pan, Carl He",,Betty He,"June 1, 2025 1:50 AM","Carl He, Zac liu"
-No,SF Hotel,"$1,241.69","Betty He, Zac liu, Jack Zhang, Ethan pan, Carl He",,Betty He,"June 1, 2025 1:52 AM","Carl He, Zac liu"
-No,LA Hotel,"$1,689.10","Betty He, Zac liu, Jack Zhang, Ethan pan, Carl He",,Zac liu,"June 1, 2025 1:54 AM",
-No,Alcatraz Island,$338.25,"Betty He, Zac liu, Jack Zhang, Ethan pan, Carl He",,Betty He,"June 7, 2025 5:44 PM","Carl He, Zac liu"
-No,Fishing cruise,$310.50,"Betty He, Zac liu, Jack Zhang, Carl He",,Betty He,"June 7, 2025 5:44 PM","Carl He, Zac liu"
-No,italian food,$125.00,"Zac liu, Jack Zhang, Carl He, Betty He",,Jack Zhang,"June 16, 2025 3:07 AM",Zac liu
-No,Mediterranean food,$181.00,"Carl He, Zac liu, Jack Zhang, Betty He",,Jack Zhang,"June 16, 2025 3:09 AM",Zac liu
+Yes,SD晚饭+27Fog harbor,$210.00,"Carl He, Betty He, Zac liu",,Zac liu,"June 28, 2025 1:36 AM",
+Yes,Camp SIde,$144.48,"Ethan pan, Zac liu, Jack Zhang, Carl He, Betty He",最后没去成但付了钱,Ethan pan,"June 1, 2025 1:46 AM",
+Yes,SD Hotel,"$1,759.65","Zac liu, Jack Zhang, Carl He, Betty He",,Betty He,"June 1, 2025 1:46 AM","Carl He, Zac liu"
+Yes,San Jose Hotel,$422.00,"Betty He, Zac liu, Jack Zhang, Ethan pan, Carl He",,Betty He,"June 1, 2025 1:50 AM","Carl He, Zac liu"
+Yes,SF Hotel,"$1,241.69","Betty He, Zac liu, Jack Zhang, Ethan pan, Carl He",,Betty He,"June 1, 2025 1:52 AM","Carl He, Zac liu"
+Yes,LA Hotel,"$1,689.10","Betty He, Zac liu, Jack Zhang, Ethan pan, Carl He",,Zac liu,"June 1, 2025 1:54 AM",
+Yes,Alcatraz Island,$338.25,"Betty He, Zac liu, Jack Zhang, Ethan pan, Carl He",,Betty He,"June 7, 2025 5:44 PM","Carl He, Zac liu"
+Yes,Fishing cruise,$310.50,"Betty He, Zac liu, Jack Zhang, Carl He",,Betty He,"June 7, 2025 5:44 PM","Carl He, Zac liu"
+Yes,italian food,$125.00,"Zac liu, Jack Zhang, Carl He, Betty He",,Jack Zhang,"June 16, 2025 3:07 AM",Zac liu
+Yes,Mediterranean food,$181.00,"Carl He, Zac liu, Jack Zhang, Betty He",,Jack Zhang,"June 16, 2025 3:09 AM",Zac liu
 No,外卖➕渔具,$216.00,"Zac liu, Jack Zhang, Carl He, Betty He",,Jack Zhang,"June 16, 2025 3:10 AM","Zac liu, Carl He"
 No,墨西哥菜,$150.00,"Jack Zhang, Zac liu, Carl He, Betty He",,Jack Zhang,"June 17, 2025 10:30 PM",Zac liu
 No,生蚝饭,$220.00,"Jack Zhang, Zac liu, Carl He, Betty He",,Jack Zhang,"June 17, 2025 10:30 PM",Zac liu
@@ -20,19 +19,19 @@ No,Morning glory,$141.00,"Jack Zhang, Zac liu, Carl He, Betty He",,Jack Zhang,"J
 No,SD Uber,$145.40,"Zac liu, Jack Zhang, Carl He, Betty He",,Betty He,"June 19, 2025 3:38 PM",
 No,SD Uber J,$80.67,"Betty He, Zac liu, Jack Zhang, Carl He",,Jack Zhang,"June 19, 2025 3:38 PM",
 No,Hertz Rent-a-Car LOS ANGELES AIRPORT 16-17,$183.81,"Zac liu, Jack Zhang, Carl He, Betty He",18-19 七座汉兰达,Ethan pan,"June 21, 2025 4:24 AM",
-No,IN-N-OUT PACIFIC BEACH 第一餐,$56.19,"Ethan pan, Zac liu, Jack Zhang, Carl He, Betty He",18号晚饭Drive though,Ethan pan,"June 21, 2025 4:34 AM",
-No,ARCO #42606 AMPM,$34.55,"Ethan pan, Zac liu, Jack Zhang, Carl He, Betty He",19号油费1,Ethan pan,"June 21, 2025 4:37 AM",
-No,SPOTHERO,$15.86,"Ethan pan, Zac liu, Jack Zhang, Betty He, Carl He",18号晚停车费,Ethan pan,"June 21, 2025 4:38 AM",
-No,SUSHI TSUJITA - CLOS,$170.98,"Betty He, Zac liu, Ethan pan, Jack Zhang, Carl He",19号午餐日本沾面,Ethan pan,"June 21, 2025 4:41 AM",
-No,Lyft,$19.97,"Zac liu, Jack Zhang, Carl He, Betty He",还车从LAX回来,Ethan pan,"June 21, 2025 4:41 AM",
-No,LA BREA GAS,$33.09,"Ethan pan, Zac liu, Jack Zhang, Betty He, Carl He",19号油费2,Ethan pan,"June 21, 2025 4:41 AM",
-No,Hertz Rent-a-Car,$123.00,"Ethan pan, Zac liu, Jack Zhang, Carl He, Betty He",20-22,Ethan pan,"June 21, 2025 4:43 AM",
+Yes,IN-N-OUT PACIFIC BEACH 第一餐,$56.19,"Ethan pan, Zac liu, Jack Zhang, Carl He, Betty He",18号晚饭Drive though,Ethan pan,"June 21, 2025 4:34 AM",
+Yes,ARCO #42606 AMPM,$34.55,"Ethan pan, Zac liu, Jack Zhang, Carl He, Betty He",19号油费1,Ethan pan,"June 21, 2025 4:37 AM",
+Yes,SPOTHERO,$15.86,"Ethan pan, Zac liu, Jack Zhang, Betty He, Carl He",18号晚停车费,Ethan pan,"June 21, 2025 4:38 AM",
+Yes,SUSHI TSUJITA - CLOS,$170.98,"Betty He, Zac liu, Ethan pan, Jack Zhang, Carl He",19号午餐日本沾面,Ethan pan,"June 21, 2025 4:41 AM",
+No,Lyft,$19.97,"Zac liu, Jack Zhang, Carl He, Betty He",还车从LAX回来，因为这次租车是去SD接有说好A油费但车费和机场回来的车费不参与A,Ethan pan,"June 21, 2025 4:41 AM",
+Yes,LA BREA GAS,$33.09,"Ethan pan, Zac liu, Jack Zhang, Betty He, Carl He",19号油费2,Ethan pan,"June 21, 2025 4:41 AM",
+No,Hertz Rent-a-Car,$123.74,"Ethan pan, Zac liu, Jack Zhang, Carl He, Betty He",20-22,Ethan pan,"June 21, 2025 4:43 AM",
 No,McDonald's,$7.45,"Zac liu, Ethan pan",饮料,Ethan pan,"June 21, 2025 4:43 AM",
 No,SPOTHERO 停车,$12.00,"Ethan pan, Zac liu, Jack Zhang, Carl He, Betty He",Hollywood,Ethan pan,"June 21, 2025 4:44 AM",
 No,LA ONG 泰国餐,$225.00,"Ethan pan, Zac liu, Jack Zhang, Betty He, Carl He",20号 Beverly Hills 泰国餐午餐,Ethan pan,"June 21, 2025 4:44 AM",
 No,HAE JANG CHON,$300.00,"Ethan pan, Zac liu, Jack Zhang, Carl He, Betty He",19号晚 Korean town晚餐,Ethan pan,"June 21, 2025 4:46 AM",
 No,Uber,$42.40,"Ethan pan, Zac liu, Carl He, Betty He, Jack Zhang",19号早 Airbnb到日料,Ethan pan,"June 21, 2025 4:46 AM",
-No,IN-N-OUT SAN JUAN CAPO 第二餐,$16.70,"Zac liu, Jack Zhang, Carl He, Betty He",18号晚饭Drive though,Ethan pan,"June 21, 2025 4:46 AM",
+No,IN-N-OUT SAN JUAN CAPO 第二餐,$16.70,"Zac liu, Jack Zhang, Carl He, Betty He",18号晚饭Drive though，Ethan吃饱了没点,Ethan pan,"June 21, 2025 4:46 AM",
 No,Lyft,$25.87,"Ethan pan, Zac liu, Carl He, Betty He, Jack Zhang",19号下午 沾面到Getty,Ethan pan,"June 21, 2025 5:03 AM",
 No,Lyft,$47.00,"Ethan pan, Zac liu, Carl He, Betty He, Jack Zhang",19号晚 Gatty 到 Santa Monica 那个中国人,Ethan pan,"June 21, 2025 5:04 AM",
 No,"Lyft ",$56.81,"Ethan pan, Zac liu, Jack Zhang, Carl He, Betty He",19号晚 Santa Monica 到 韩餐,Ethan pan,"June 21, 2025 5:06 AM",
@@ -45,31 +44,30 @@ No,硅谷午饭,$130.00,"Jack Zhang, Zac liu, Ethan pan, Carl He, Betty He",,Jac
 No,沃尔玛胶片,$120.00,"Jack Zhang, Betty He",宝丽莱88 富士32,Jack Zhang,"June 26, 2025 2:27 AM",
 No,丹麦菜,$230.00,"Jack Zhang, Zac liu, Ethan pan, Carl He, Betty He",,Jack Zhang,"June 26, 2025 2:31 AM",
 No,越南粉,$102.00,"Jack Zhang, Ethan pan, Carl He, Betty He",,Jack Zhang,"June 27, 2025 3:16 PM",
-No,Liability 保险,$15.00,"Ethan pan, Zac liu, Jack Zhang, Betty He, Carl He",,Ethan pan,"June 28, 2025 1:06 AM",
+No,保险,$15.00,"Ethan pan, Zac liu, Jack Zhang, Betty He, Carl He",Liability 保险买的Statefarm 6个月90多刀，所以每个月15刀。如果是买租车公司的一天16刀我们7天就是112所以省了不少。保险为租车必须要有的前提条件。我为了这次出行省点钱提前买的所以需要a一下这样。另外还有个CDW（Collision Damage Waiver）保险算在信用卡年费里了没多少就不算了。,Ethan pan,"June 28, 2025 1:06 AM",
 No,Uber Eats,$61.33,"Ethan pan, Carl He, Betty He",papa johns，jack和lsr在外面,Ethan pan,"June 28, 2025 1:07 AM",
 No,LADOT METER PARKING,$3.00,"Ethan pan, Jack Zhang, Zac liu, Carl He, Betty He"," LA电影展停车",Ethan pan,"June 28, 2025 1:20 AM",
-No,TST* FUSION KITCHEN 乌克兰菜,$190.00,"Ethan pan, Zac liu, Jack Zhang, Carl He, Betty He",,Ethan pan,"June 28, 2025 1:20 AM",
+No,TST* FUSION KITCHEN 乌克兰菜,$190.00,"Ethan pan, Zac liu, Jack Zhang, Carl He, Betty He",在看展之前的乌克兰菜,Ethan pan,"June 28, 2025 1:20 AM",
 No,Walmart,$211.10,"Ethan pan, Zac liu, Jack Zhang, Carl He, Betty He",WM SUPERCENTER #2032,Ethan pan,"June 28, 2025 1:23 AM",
-No,KING FREDE 酒店 solvang,$256.80,"Ethan pan, Zac liu, Jack Zhang, Carl He, Betty He",https://kingfrederikinn.com/,Ethan pan,"June 28, 2025 1:28 AM",
+No,KING FREDE 酒店 solvang,$256.80,"Ethan pan, Zac liu, Jack Zhang, Carl He, Betty He",Solvang酒店 零时定的 https://kingfrederikinn.com/,Ethan pan,"June 28, 2025 1:28 AM",
 No,油费,$24.30,"Jack Zhang, Zac liu, Ethan pan, Carl He, Betty He",,Zac liu,"June 28, 2025 1:28 AM",
 No,HOLISTER FUEL DEPOT,$43.56,"Ethan pan, Zac liu, Jack Zhang, Carl He, Betty He",油费,Ethan pan,"June 28, 2025 1:29 AM",
-No,IN-N-OUT OXNARD 2,$56.32,"Ethan pan, Zac liu, Jack Zhang, Carl He, Betty He",,Ethan pan,"June 28, 2025 1:29 AM",
-No,NICDEPT PARKS WEBSI 露营,$58.25,"Ethan pan, Zac liu, Jack Zhang, Carl He, Betty He",,Ethan pan,"June 28, 2025 1:30 AM",
+Yes,IN-N-OUT OXNARD 2,$56.32,"Ethan pan, Zac liu, Jack Zhang, Carl He, Betty He",沃尔玛停电期间的午饭,Ethan pan,"June 28, 2025 1:29 AM",
+No,NICDEPT PARKS WEBSI 露营,$58.25,"Ethan pan, Zac liu, Jack Zhang, Carl He, Betty He",临时加的那次露营,Ethan pan,"June 28, 2025 1:30 AM",
 No,GRAND GAS UNION,$69.49,"Ethan pan, Zac liu, Jack Zhang, Carl He, Betty He",油费,Ethan pan,"June 28, 2025 1:30 AM",
 No,Uber Eats,$69.59,"Ethan pan, Zac liu, Jack Zhang, Carl He",Carls' Jr. 汉堡 贝蒂没吃,Ethan pan,"June 28, 2025 1:31 AM",
 No,STANFORD PARKMOBILE,$7.49,"Ethan pan, Carl He, Betty He",斯坦福停车，Jack自己去的，Zuc不在,Ethan pan,"June 28, 2025 1:33 AM",
 No,BOUDIN BAKERY - 427 - SAN,$129.42,"Ethan pan, Zac liu, Jack Zhang, Carl He, Betty He",SF海边的蛤蜊汤面包,Ethan pan,"June 28, 2025 1:34 AM",
 No,COIT TOWER - GIFT SHOP,$35.00,"Ethan pan, Zac liu, Jack Zhang, Betty He, Carl He",COIT灯塔买票,Ethan pan,"June 28, 2025 1:35 AM",
 No,Chick-fil-A,$59.73,"Ethan pan, Zac liu, Jack Zhang, Carl He, Betty He",打包的那顿，我和Zuc单独吃的那顿Zuc已经直接转给我了,Ethan pan,"June 28, 2025 1:36 AM",
-No,换quoters,$17.07,"Zac liu, Jack Zhang, Carl He, Betty He",UBER *LIME8.6476 - DOUBLE AA SILVER13CLIPPER SYSTEMS MOBILE #15,Ethan pan,"June 28, 2025 1:37 AM",
+No,换quoters,$10.00,"Zac liu, Jack Zhang, Carl He, Betty He",UBER *LIME8.6476 - DOUBLE AA SILVER13CLIPPER SYSTEMS MOBILE #15 Lime退款了所以只有10刀,Ethan pan,"June 28, 2025 1:37 AM",
 No,Uber换零钱+可乐,$87.22,"Zac liu, Jack Zhang, Ethan pan, Carl He, Betty He",,Zac liu,"June 28, 2025 1:41 AM",
-No,WAYMO SFO还车,$29.20,"Ethan pan, Zac liu, Jack Zhang, Carl He, Betty He",,Ethan pan,"June 28, 2025 1:41 AM",
-No,Uber SFO还车,$20.94,"Ethan pan, Zac liu, Jack Zhang, Carl He, Betty He",,Ethan pan,"June 28, 2025 1:42 AM",
-No,SPEEDWAY 04976 501 SERRAM 加油站,$26.05,"Ethan pan, Zac liu, Jack Zhang, Carl He, Betty He",,Ethan pan,"June 28, 2025 1:42 AM",
+No,WAYMO SFO还车,$29.20,"Ethan pan, Zac liu, Jack Zhang, Carl He, Betty He",我和Zuc从SF机场回来从Chickfila回来,Ethan pan,"June 28, 2025 1:41 AM",
+No,Uber SFO还车,$20.94,"Ethan pan, Zac liu, Jack Zhang, Carl He, Betty He",我和zuc还完车去chickfila,Ethan pan,"June 28, 2025 1:42 AM",
+No,SPEEDWAY 04976 501 SERRAM 加油站,$26.05,"Ethan pan, Zac liu, Jack Zhang, Carl He, Betty He"," SF油费",Ethan pan,"June 28, 2025 1:42 AM",
 No,DAEHO KALBIJJIM - SF,$292.60,"Ethan pan, Zac liu, Jack Zhang, Carl He, Betty He",烤肉,Ethan pan,"June 28, 2025 1:47 AM",
 No,Lift,$48.11,"Ethan pan, Jack Zhang, Zac liu",去机场和存行李的Lift,Ethan pan,"June 28, 2025 1:48 AM",
-No,Hertz,$123.74,"Ethan pan, Zac liu, Jack Zhang, Carl He, Betty He",,Ethan pan,"June 28, 2025 2:04 AM",
-No,Hertz,$341.93,"Ethan pan, Zac liu, Jack Zhang, Carl He, Betty He",,Ethan pan,"June 28, 2025 2:07 AM",
+No,Hertz,$341.93,"Ethan pan, Zac liu, Jack Zhang, Carl He, Betty He",LA-SF四天,Ethan pan,"June 28, 2025 2:07 AM",
 No,kayaking,$375.24,"Betty He, Zac liu, Jack Zhang, Carl He",,Betty He,"June 28, 2025 1:53 PM",
 No,"Academy Museum ",$125.00,"Betty He, Jack Zhang, Zac liu, Ethan pan, Carl He",,Betty He,"June 28, 2025 1:55 PM",
 No,SF Uber,$129.52,"Betty He, Zac liu, Jack Zhang, Carl He, Ethan pan",,Betty He,"June 28, 2025 2:00 PM",

@@ -2,8 +2,76 @@ import React from 'react';
 import { useData } from '../contexts/DataContext';
 import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { categorize } from '../utils/categorize';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faUtensils, faHotel, faCar, faSailboat, faQuestionCircle } from '@fortawesome/free-solid-svg-icons';
+import { Box, Typography } from '@mui/material';
 
 const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#AF19FF'];
+
+// Category icons mapping
+const categoryIcons = {
+  'Food & Dining': faUtensils,
+  'Lodging': faHotel,
+  'Transport': faCar,
+  'Activity': faSailboat,
+  'Miscellaneous': faQuestionCircle,
+};
+
+// Custom legend component with icons
+const CustomLegend = ({ payload }: any) => {
+  if (!payload || !payload.length) return null;
+  
+  return (
+    <Box sx={{ 
+      display: 'flex', 
+      flexWrap: 'wrap', 
+      justifyContent: 'center', 
+      gap: 2, 
+      mt: 2,
+      px: 2
+    }}>
+      {payload.map((entry: any, index: number) => (
+        <Box
+          key={`legend-${index}`}
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 1,
+            px: 1,
+            py: 0.5,
+            borderRadius: 1,
+            backgroundColor: 'background.paper',
+            border: '1px solid',
+            borderColor: 'divider'
+          }}
+        >
+          <Box
+            sx={{
+              width: 12,
+              height: 12,
+              backgroundColor: entry.color,
+              borderRadius: '50%',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center'
+            }}
+          >
+            <FontAwesomeIcon 
+              icon={categoryIcons[entry.value as keyof typeof categoryIcons] || faQuestionCircle} 
+              style={{ 
+                color: 'white', 
+                fontSize: '8px' 
+              }} 
+            />
+          </Box>
+          <Typography variant="body2" sx={{ fontSize: '0.85rem' }}>
+            {entry.value}
+          </Typography>
+        </Box>
+      ))}
+    </Box>
+  );
+};
 
 const SpendingChart: React.FC = () => {
   const { enrichedItems, loading, error } = useData();
@@ -67,7 +135,7 @@ const SpendingChart: React.FC = () => {
           ))}
         </Pie>
         <Tooltip formatter={(value: number, name: string, entry: any) => `${name}: $${value.toFixed(2)} (${entry.payload.percent}%)`} />
-        <Legend />
+        <Legend content={<CustomLegend />} />
       </PieChart>
     </ResponsiveContainer>
   );

@@ -99,7 +99,8 @@ export const calculateBalances = (data: RawItem[]): { enrichedItems: EnrichedIte
       num_payers: payers.length,
       payers: payers.join(','),
       share_each: sharePerPerson,
-      already_paid: alreadyPaidPeople.join(',') // Add this field to track who already paid
+      already_paid: alreadyPaidPeople.join(','), // Add this field to track who already paid
+      note: row['Note'] || '' // Pass through the note from the CSV
     });
   }
 

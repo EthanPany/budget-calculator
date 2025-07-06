@@ -85,10 +85,10 @@ const createDarkTheme = () => createTheme({
     MuiCssBaseline: {
       styleOverrides: {
         '*': {
-          transition: 'background-color 0.3s ease-in-out, color 0.3s ease-in-out, border-color 0.3s ease-in-out !important',
+          // Remove transition animations
         },
         body: {
-          transition: 'background-color 0.3s ease-in-out, color 0.3s ease-in-out !important',
+          // Remove transition animations
         },
       },
     },
@@ -96,21 +96,19 @@ const createDarkTheme = () => createTheme({
       styleOverrides: {
         root: {
           backgroundColor: '#1a1a1a',
-          transition: 'background-color 0.3s ease-in-out !important',
+          // Remove transition animations
           '& .MuiDataGrid-cell': {
             borderColor: '#333333',
-            transition: 'background-color 0.3s ease-in-out, border-color 0.3s ease-in-out !important',
+            // Remove transition animations
           },
-          '& .MuiDataGrid-columnHeaders': {
+          '& .MuiDataGrid-columnHeader': {
             backgroundColor: '#2a2a2a',
+            color: '#ffffff',
             borderColor: '#333333',
-            transition: 'background-color 0.3s ease-in-out, border-color 0.3s ease-in-out !important',
+            // Remove transition animations
           },
-          '& .MuiDataGrid-row': {
-            transition: 'background-color 0.3s ease-in-out !important',
-            '&:hover': {
-              backgroundColor: '#2a2a2a',
-            },
+          '& .MuiDataGrid-row:hover': {
+            backgroundColor: '#252525',
           },
         },
       },
@@ -119,26 +117,23 @@ const createDarkTheme = () => createTheme({
       styleOverrides: {
         root: {
           backgroundColor: '#1a1a1a',
-          borderColor: '#333333',
-          transition: 'background-color 0.3s ease-in-out, border-color 0.3s ease-in-out !important',
+          color: '#ffffff',
+          // Remove transition animations
         },
       },
     },
     MuiChip: {
       styleOverrides: {
         root: {
-          transition: 'background-color 0.3s ease-in-out, color 0.3s ease-in-out !important',
-          '&.dark-mode-chip': {
-            color: '#ffffff !important',
-            fontWeight: 'bold',
-          },
+          // Remove transition animations
         },
       },
     },
     MuiTypography: {
       styleOverrides: {
         root: {
-          transition: 'color 0.3s ease-in-out !important',
+          color: '#ffffff',
+          // Remove transition animations
         },
       },
     },
@@ -170,25 +165,28 @@ const createLightTheme = () => createTheme({
     MuiCssBaseline: {
       styleOverrides: {
         '*': {
-          transition: 'background-color 0.3s ease-in-out, color 0.3s ease-in-out, border-color 0.3s ease-in-out !important',
+          // Remove transition animations
         },
         body: {
-          transition: 'background-color 0.3s ease-in-out, color 0.3s ease-in-out !important',
+          // Remove transition animations
         },
       },
     },
     MuiDataGrid: {
       styleOverrides: {
         root: {
-          transition: 'background-color 0.3s ease-in-out !important',
+          // Remove transition animations
           '& .MuiDataGrid-cell': {
-            transition: 'background-color 0.3s ease-in-out, border-color 0.3s ease-in-out !important',
+            borderColor: '#e0e0e0',
+            // Remove transition animations
           },
-          '& .MuiDataGrid-columnHeaders': {
-            transition: 'background-color 0.3s ease-in-out, border-color 0.3s ease-in-out !important',
+          '& .MuiDataGrid-columnHeader': {
+            backgroundColor: '#f5f5f5',
+            borderColor: '#e0e0e0',
+            // Remove transition animations
           },
-          '& .MuiDataGrid-row': {
-            transition: 'background-color 0.3s ease-in-out !important',
+          '& .MuiDataGrid-row:hover': {
+            backgroundColor: '#f9f9f9',
           },
         },
       },
@@ -196,21 +194,22 @@ const createLightTheme = () => createTheme({
     MuiCard: {
       styleOverrides: {
         root: {
-          transition: 'background-color 0.3s ease-in-out, border-color 0.3s ease-in-out !important',
+          backgroundColor: '#ffffff',
+          // Remove transition animations
         },
       },
     },
     MuiChip: {
       styleOverrides: {
         root: {
-          transition: 'background-color 0.3s ease-in-out, color 0.3s ease-in-out !important',
+          // Remove transition animations
         },
       },
     },
     MuiTypography: {
       styleOverrides: {
         root: {
-          transition: 'color 0.3s ease-in-out !important',
+          // Remove transition animations
         },
       },
     },

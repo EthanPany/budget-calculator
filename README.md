@@ -1,236 +1,282 @@
+# Budget Calculator - Enhanced Trip Expense Tracker
+
 ### Project Overview
 
-Build a **two-piece toolset** that turns a raw CSV export of your Notion expense table into:
+Build a **comprehensive expense tracking system** that turns a raw CSV export of your expense data into:
 
-1. **A totals file** (`balances.csv`) showing how much each traveler ultimately owes (−) or is owed (+).
-2. **A tiny React dashboard** that visualizes every line-item, plus the per-person balances, with color cues that make the biggest spends (and the biggest debt/credit swings) pop out at a glance.
+1. **Interactive React Dashboard** with advanced visualizations, dark mode, and real-time balance calculations
+2. **Enhanced Data Processing** with support for notes, strikethrough indicators, and optimized performance
+3. **Beautiful UI/UX** with Material-UI components, FontAwesome icons, and smooth animations
 
-The backend is a single Python script; the frontend is a simple Vite + React-TS app that you can serve as static files (GitHub Pages, Netlify, or Dropbox) or run locally with `npm run dev`.
-
----
-
-## 1 Background & Current Data Model
-
-You exported a CSV (example file name: **“California Trip.csv”**) with the columns below.
-
-```text
-Checkbox | Item | Total Paid | Person | Note | Pay by | Created time | Paid by
-```
-
-* **Item** – description of the cost line.
-* **Total Paid** – total amount (e.g. “\$1,241.69”).
-* **Person** – comma-separated list of everyone who should split this item.
-* **Pay by** – the person or people who fronted the money.
-* **Paid by** – duplicate / occasionally used for multi-payer lines; treat as **additional payers** if populated.
-
-> **Assumption A** – When there are multiple names in *Pay by or Paid by*, each payer is credited *an equal share* of the total they covered.
-> **Assumption B** – Currency is consistent throughout the file (USD).
-> **Assumption C** – Empty “Total Paid” cells are ignored and flagged for review in the CLI output.
+The system features a powerful React-TypeScript frontend with advanced data visualization, theme switching, and interactive elements that make expense tracking intuitive and visually appealing.
 
 ---
 
-## 2 Pipeline in a Nutshell
+## ✨ Key Features
 
-| Step | Component                      | Purpose                                                                                                                              |
-| ---- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
-| 1    | `python balance_calculator.py` | Read the CSV → clean & normalize → calculate debits/credits → write two output files (`items_enriched.csv`, `balances.csv`)          |
-| 2    | React dashboard                | Load the two CSVs in the browser (Papa Parse) → render two interactive tables + a bar-chart summary → apply conditional color-coding |
+### 🎨 **Enhanced UI/UX**
+- **Dark/Light Mode Toggle** - Seamless theme switching with optimized contrast
+- **Interactive Dashboard** - Four main sections with emoji indicators:
+  - 💰 Net Balances
+  - 📊 Balances Chart  
+  - 🥧 Spending by Category (with FontAwesome icons)
+  - 📋 Items Table
+- **Responsive Design** - Works beautifully on desktop and mobile
+- **Performance Optimized** - React.memo, efficient re-rendering, and cached calculations
+
+### 📊 **Advanced Data Visualization**
+- **Color-coded Delta Bubbles** - Visual indicators for expense amounts with intelligent color scaling
+- **Category Icons** - FontAwesome icons for intuitive expense categorization
+- **Interactive Charts** - Recharts-powered pie charts and bar graphs
+- **Smart Color Scaling** - Optimized color ranges for better visibility in both themes
+
+### 🔧 **Interactive Features**
+- **Double-click Item Notes** - View detailed notes for each expense item
+- **Strikethrough Indicators** - Visual indication of who has already paid
+- **Demo Data Button** - Instant loading of sample data for testing
+- **Alphabetical Sorting** - Consistent ordering of people in Split By columns
+- **Enhanced Row Heights** - Optimized spacing for multi-person expense display
+
+### 🎯 **Smart Data Processing**
+- **Automatic Categorization** - Intelligent expense categorization (Food, Transport, Lodging, etc.)
+- **Balance Calculations** - Real-time running balance calculations with credit tracking
+- **Name Normalization** - Consistent handling of person names across the system
+- **Note Integration** - Full support for expense notes from CSV data
 
 ---
 
-## 3 Backend (Python) Design
+## 🚀 Recent Enhancements (Latest Version)
 
-### 3.1 File layout
+### Performance Optimizations
+- **React.memo Components** - Optimized re-rendering for large datasets
+- **Theme Context Optimization** - Pre-defined theme objects with proper memoization
+- **Color Caching** - Cached expensive gradient calculations
+- **Efficient Data Processing** - Optimized dependency management
+
+### UI/UX Improvements
+- **Enhanced Dark Mode** - Deeper backgrounds (#0a0a0a) with improved contrast
+- **Better Color Scaling** - Capped at $300 for optimal color distribution
+- **Improved Typography** - Better text contrast and readability
+- **Smooth Interactions** - Hover effects and visual feedback
+
+### Interactive Features
+- **Item Notes Dialog** - Double-click any item to view detailed notes
+- **Text Selection Control** - Disabled on interactive elements for better UX
+- **Enhanced Tooltips** - Informative hover states throughout the app
+- **Keyboard Accessibility** - Full keyboard navigation support
+
+---
+
+## 📁 Project Structure
 
 ```
-backend/
-├── balance_calculator.py   # single entry point
-├── utils.py                # small helpers (currency parsing, list split, logger)
-└── requirements.txt        # pandas, numpy, python-dotenv (optional), tabulate
+budget-calculator/
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── ItemsTable.tsx        # Enhanced data grid with interactions
+│   │   │   ├── SpendingChart.tsx     # Pie chart with FontAwesome icons
+│   │   │   ├── BalanceChart.tsx      # Bar chart visualization
+│   │   │   └── UploadPage.tsx        # File upload with demo button
+│   │   ├── contexts/
+│   │   │   ├── DataContext.tsx       # Global data management
+│   │   │   └── ThemeContext.tsx      # Enhanced theme system
+│   │   ├── logic/
+│   │   │   └── balanceCalculator.ts  # Core calculation engine
+│   │   ├── utils/
+│   │   │   ├── categorize.ts         # Expense categorization
+│   │   │   ├── personConfig.ts       # Person-specific configurations
+│   │   │   └── parseMoney.ts         # Currency parsing utilities
+│   │   ├── pages/
+│   │   │   ├── DashboardPage.tsx     # Main dashboard layout
+│   │   │   └── UploadPage.tsx        # File upload interface
+│   │   └── types.ts                  # TypeScript definitions
+│   ├── public/
+│   │   └── California_*.csv          # Demo data file
+│   └── package.json
+└── README.md
 ```
 
-### 3.2 Algorithm (per row)
+---
 
-1. **Parse & clean**
+## 🛠️ Technology Stack
 
-   ```python
-   cost = parse_money(row["Total Paid"])               # $1,241.69 → 1241.69
-   splitters = split_people(row["Person"])             # list[str]
-   payers     = split_people(row["Pay by"]) + split_people(row["Paid by"])
-   ```
+### Frontend
+- **React 18** with TypeScript
+- **Material-UI (MUI) v6** - Modern component library
+- **Recharts** - Advanced charting library
+- **FontAwesome** - Icon library for enhanced UI
+- **D3-Scale** - Color scaling and data visualization
+- **Papa Parse** - CSV parsing and processing
+- **Vite** - Fast development and build tooling
 
-2. **Debit each splitter**:
+### Key Libraries
+- **@mui/x-data-grid** - Advanced data table with sorting/filtering
+- **@fortawesome/react-fontawesome** - Icon components
+- **react-router-dom** - Client-side routing
+- **d3-scale** - Mathematical scaling functions
 
-   ```
-   share = cost / len(splitters)
-   balances[name] -= share     for name in splitters
-   ```
+---
 
-3. **Credit each payer** (equal fractions if >1):
+## 🚀 Getting Started
 
-   ```
-   credit = cost / len(payers)
-   balances[name] += credit     for name in payers
-   ```
+### Prerequisites
+- Node.js 18+ 
+- npm or yarn
 
-4. **Store an “enriched” copy** of the line (adds `share_each`, `num_splitters`, `num_payers`) for the frontend.
-
-5. **Repeat** → running defaultdict(float) called `balances`.
-
-6. **Rounding fix** – after all rows, force `sum(balances.values()) == 0` by adding any residual pennies to the first name alphabetically.
-
-### 3.3 CLI usage
+### Installation & Development
 
 ```bash
-python balance_calculator.py \
-  --input data/california_trip.csv \
-  --items-out items_enriched.csv \
-  --balances-out balances.csv \
-  --currency "$"     # optional
-```
+# Clone the repository
+git clone <repository-url>
+cd budget-calculator
 
-*Exits non-zero if: missing columns, non-numeric totals, or the final balance does not zero out after rounding.*
-
-### 3.4 Outputs
-
-| File                 | Columns                                                                | Example rows                                          |
-| -------------------- | ---------------------------------------------------------------------- | ----------------------------------------------------- |
-| `items_enriched.csv` | `item,total_cost,num_splitters,splitters,num_payers,payers,share_each` | “SD 晚饭+27Fog harbor,210,2,\[Carl,Betty],1,\[Zac],105” |
-| `balances.csv`       | `name,net_balance`                                                     | “Zac Liu, +565.12”                                    |
-
----
-
-## 4 Frontend (React-TS) Design
-
-### 4.1 Stack & dependencies
-
-* **Vite + React 18** (`npm create vite@latest trip-balancer -- --template react-ts`)
-* **Material-UI (MUI) v6** – DataGrid for tables, Chip component for people lists
-* **recharts** – BarChart for net balances
-* **papaparse** – client-side CSV → JSON
-* **d3-scale** – map cost → background color (optional, MUI theme also works)
-
-### 4.2 UX at a glance
-
-```
-| Trip Balancer Dashboard  🔄 reload CSV |
-------------------------------------------------------------
-Items Table  🔍 filter  ⬆ sort
-+----------------------------------------------------------+
-| Item                   | Cost | Splitters | Payer(s) |   |
-|----------------------------------------------------------|
-| SD 晚饭+27Fog harbor    | 210  | Carl,B... | Zac      |  |
-| Car rental             | 212  | ...       | Ethan    |  |
-| SD Hotel               | 1759 | Zac,C...  | Betty    |  |
-+----------------------------------------------------------+
-(background shade gets darker as Cost rises; hover tooltip)
-------------------------------------------------------------
-Net Balances
-+----------------------+------------+
-| Zac Liu              | +565.12 $  |
-| Betty He             | -123.09 $  |
-| …                    | …          |
-+----------------------+------------+
-(bar chart immediately below for a quick visual)
-```
-
-### 4.3 Highlighting “expensive” items
-
-* Compute the 80th percentile of `total_cost` after load.
-* Use MUI row `sx` prop to set `backgroundColor={alpha(theme.palette.error.light, costScale(value))}` where
-  `costScale` = linear scale mapping `[P80, max] → [0.2, 0.6]` alpha.
-* Tooltip shows exact cost & percentile on hover.
-
-### 4.4 Folder layout
-
-```
-frontend/
-├── src/
-│   ├── App.tsx            # routes & layout
-│   ├── components/
-│   │   ├── ItemsTable.tsx
-│   │   ├── BalancesTable.tsx
-│   │   └── BalancesChart.tsx
-│   ├── hooks/useCsv.ts    # fetch & parse with PapaParse
-│   └── types.ts           # ItemRow, BalanceRow
-├── public/
-│   ├── items_enriched.csv
-│   └── balances.csv
-└── package.json
-```
-
-*Running locally*:
-
-```bash
+# Install dependencies
 cd frontend
 npm install
-npm run dev       # localhost:5173
+
+# Start development server
+npm run dev
 ```
 
-*Deploying*:
+The application will be available at `http://localhost:5173`
+
+### Building for Production
 
 ```bash
-npm run build     # static files in dist/
+# Build the application
+npm run build
+
+# Preview the build
+npm run preview
 ```
 
-### 4.5 Nice-to-have toggles (future)
+---
 
-* **Currency symbol picker** (defaults to first char of `total_cost` field).
-* **Person filter** dropdown → shows only lines involving that traveler.
-* **Dark mode** toggle (leverages MUI theme).
+## 📊 Data Format
+
+The application expects CSV files with the following structure:
+
+```csv
+Item,Total Paid,Person,Pay by,Note,Paid by,Created time,Checkbox
+"SD晚饭+27Fog harbor","$210","Carl,Betty","Zac","18号晚饭Drive though","","2024-01-01",""
+"Car rental","$212","Ethan,Zac","Ethan","18-19 七座汉兰达","","2024-01-02",""
+```
+
+### Required Columns
+- **Item** - Description of the expense
+- **Total Paid** - Amount in currency format (e.g., "$123.45")
+- **Person** - Comma-separated list of people splitting the cost
+- **Pay by** - Person who paid for the expense
+- **Note** - Optional notes about the expense
 
 ---
 
-## 5 Edge-Case & Data-Quality Notes
+## 🎨 Theme System
 
-| Situation                                        | Handling                                                                                           |
-| ------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
-| Empty “Total Paid”                               | Script warns → row skipped.                                                                        |
-| Splitter list empty                              | Warn + skip (cost can’t be allocated).                                                             |
-| Payer list empty                                 | Warn + skip (nobody credited).                                                                     |
-| Name typos / mismatches (“Zac Liu” vs “Zac liu”) | Convert to Title Case & strip spaces; map via a synonym dictionary you can tweak (`aliases.json`). |
-| Multiple currencies                              | Abort with error until multi-currency logic added.                                                 |
+The application features a comprehensive theme system with:
 
----
+### Light Mode
+- Clean white backgrounds
+- High contrast text
+- Optimized colors for readability
+- Professional appearance
 
-## 6 Testing
+### Dark Mode  
+- Deep dark backgrounds (#0a0a0a)
+- Enhanced contrast ratios
+- Eye-friendly color palette
+- Modern dark UI aesthetics
 
-### 6.1 Python
-
-* `pytest` unit tests: *single-payer*, *multi-payer*, *one-person row*, *rounding sum = 0*.
-* Golden-file test: run script on sample CSV, compare output hashes.
-
-### 6.2 React
-
-* React Testing Library – snapshot the DataGrid with mock data.
-* Cypress smoke test – load CSV, ensure expensive row gets dark background.
+### Theme Features
+- **Instant switching** - No transition delays
+- **Persistent preferences** - Remembers your choice
+- **Component-aware** - All components adapt automatically
+- **Accessibility compliant** - Meets WCAG guidelines
 
 ---
 
-## 7 Timeline Suggestion
+## 🔧 Advanced Features
 
-| Day | Deliverable                                                                  |
-| --- | ---------------------------------------------------------------------------- |
-| 1   | Finish `balance_calculator.py`; run on sample CSV; verify `balances.csv`.    |
-| 2   | Vite scaffold, load files, render both tables.                               |
-| 3   | Add row-shading logic & bar chart; polish CSS.                               |
-| 4   | Write README + screenshots, set up GitHub Actions (run pytest → `npm test`). |
+### Color Scaling System
+- **Intelligent capping** - Optimized at $300 for better color distribution
+- **Dual-mode support** - Different palettes for light/dark themes
+- **Performance optimized** - Cached color calculations
+- **Visual feedback** - Clear indication of expense magnitude
+
+### Interactive Elements
+- **Double-click notes** - Access detailed expense information
+- **Hover effects** - Visual feedback throughout the interface
+- **Keyboard navigation** - Full accessibility support
+- **Responsive design** - Works on all device sizes
+
+### Data Processing
+- **Smart categorization** - Automatic expense type detection
+- **Balance tracking** - Real-time running balance calculations
+- **Name normalization** - Consistent person name handling
+- **Error handling** - Graceful handling of malformed data
 
 ---
 
-## 8 Future Enhancements (post-MVP)
+## 🚀 Deployment
 
-* **Settlement suggestions** (“Ethan pay Zac \$42, Carl pay Betty \$18 …”).
-* **Google Sheets live import** instead of CSV.
-* **Mobile-first UI** with swipeable tabs.
-* **Serverless API** (e.g. AWS Lambda) so balances auto-recompute on file upload.
-* **Multi-trip support** – select different CSVs in a dropdown.
+### Vercel Deployment (Recommended)
+```bash
+# Install Vercel CLI
+npm i -g vercel
+
+# Deploy to Vercel
+vercel --prod
+```
+
+### Manual Deployment
+```bash
+# Build the application
+npm run build
+
+# Deploy the dist/ folder to your hosting provider
+```
 
 ---
 
-### One-sentence pitch for the README
+## 🧪 Testing
 
-> *Trip Balancer* is a tiny Python + React toolkit that turns your CSV expense dump into an interactive dashboard, showing who spent what and who owes whom—in seconds and with zero manual math.
+### Demo Data
+The application includes a demo CSV file for testing:
+- Click "Use Demo CSV File" on the upload page
+- Instantly loads sample expense data
+- Perfect for testing all features
 
-Let me know if any assumption (especially multi-payer credit handling) should be tweaked before we proceed to actual code!
+### Browser Testing
+- Chrome 90+
+- Firefox 88+
+- Safari 14+
+- Edge 90+
+
+---
+
+## 🔮 Future Enhancements
+
+- **Multi-currency support** - Handle different currencies
+- **Export functionality** - Export processed data
+- **Advanced filtering** - Filter by person, category, date
+- **Settlement suggestions** - Optimal payment recommendations
+- **Mobile app** - Native mobile application
+- **API integration** - Connect to expense tracking services
+
+---
+
+## 📝 License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+---
+
+*Budget Calculator - Making expense tracking beautiful, intuitive, and effortless.*
 

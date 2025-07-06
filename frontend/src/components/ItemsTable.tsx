@@ -1,11 +1,12 @@
 import React, { useMemo, useCallback } from 'react';
 import { useData } from '../contexts/DataContext';
-import { Box, Typography, Chip, useTheme } from '@mui/material';
+import { Box, Typography, Chip, useTheme, Dialog, DialogTitle, DialogContent, DialogActions, Button } from '@mui/material';
 import { DataGrid, type GridColDef } from '@mui/x-data-grid';
+import type { GridRenderCellParams } from '@mui/x-data-grid';
 import { scaleLinear } from 'd3-scale';
 import { categorize } from '../utils/categorize';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faUtensils, faHotel, faCar, faSailboat, faQuestionCircle } from '@fortawesome/free-solid-svg-icons';
+import { faUtensils, faHotel, faCar, faSailboat, faQuestionCircle, faBed, faGamepad, faPlane } from '@fortawesome/free-solid-svg-icons';
 import { faUser, faUserAstronaut, faUserSecret, faUserNinja, faUserTie } from '@fortawesome/free-solid-svg-icons';
 
 const categoryIcons = {
@@ -36,9 +37,9 @@ const DARK_COLORS = {
 };
 
 const LIGHT_COLORS = {
-  positive: { base: 'green', gradient: { start: [220, 255, 220], end: [0, 150, 0] } },
-  negative: { base: 'red', gradient: { start: [255, 220, 220], end: [150, 0, 0] } },
-  neutral: '#666666',
+  positive: { base: 'green', gradient: { start: [200, 255, 200], end: [0, 150, 0] } },
+  negative: { base: 'red', gradient: { start: [255, 200, 200], end: [150, 0, 0] } },
+  neutral: '#8bcef7',
   gray: '#999999',
   cost: { start: '#ffffcc', end: '#ff4444' }
 };
@@ -189,6 +190,7 @@ interface ProcessedRow {
   splitters: string;
   payers: string;
   already_paid?: string;
+  note?: string;
   [key: string]: any;
 }
 
@@ -196,6 +198,36 @@ const ItemsTable: React.FC = React.memo(() => {
   const { enrichedItems, balances, loading } = useData();
   const theme = useTheme();
   const isDark = theme.palette.mode === 'dark';
+
+  // State for notes dialog
+  const [notesDialog, setNotesDialog] = React.useState<{
+    open: boolean;
+    item: string;
+    notes: string;
+  }>({
+    open: false,
+    item: '',
+    notes: ''
+  });
+
+  // Handle double-click on item title
+  const handleItemDoubleClick = (item: any) => {
+    const notes = item.note || 'No notes available for this item.';
+    setNotesDialog({
+      open: true,
+      item: item.item || 'Unknown Item',
+      notes: notes
+    });
+  };
+
+  // Close notes dialog
+  const handleCloseNotesDialog = () => {
+    setNotesDialog({
+      open: false,
+      item: '',
+      notes: ''
+    });
+  };
 
   // Memoize color scale calculation
   const colorScale = useMemo(() => {
@@ -212,7 +244,7 @@ const ItemsTable: React.FC = React.memo(() => {
 
     const people = balances.map(b => b.name);
     
-    // Calculate max delta for color scaling, capped at 500
+    // Calculate max delta for color scaling, capped at 600 for better color distribution
     const allDeltas = enrichedItems.flatMap(item => {
       const cost = Number(item.total_cost);
       const splitters = (item.splitters || '').toString().split(',').map(s => s.trim()).filter(Boolean);
@@ -220,7 +252,7 @@ const ItemsTable: React.FC = React.memo(() => {
       return [sharePerPerson, cost]; // Include both individual shares and total costs
     });
     
-    const maxDelta = Math.min(Math.max(...allDeltas), 500); // Cap at 500
+    const maxDelta = Math.min(Math.max(...allDeltas), 600); // Cap at 600 for better color visibility
 
     const runningBalances: { [key: string]: number } = {};
     people.forEach(person => {
@@ -257,6 +289,7 @@ const ItemsTable: React.FC = React.memo(() => {
         splitters: item.splitters || '',
         payers: item.payers || '',
         already_paid: item.already_paid || '',
+        note: item.note || '',
         ...people.reduce((acc, person) => {
           acc[`${normalizeName(person)}_balance`] = runningBalances[normalizeName(person)];
           return acc;
@@ -292,23 +325,39 @@ const ItemsTable: React.FC = React.memo(() => {
           </Box>
         ),
       },
-      { 
-        field: 'item', 
-        headerName: 'Item', 
+    {
+      field: 'item',
+      headerName: 'Item',
         width: 200,
         pinned: 'left',
-        renderCell: (params) => (
-          <Box sx={{ display: 'flex', alignItems: 'center' }}>
+      renderCell: (params) => (
+          <Box 
+            sx={{ 
+              display: 'flex', 
+              alignItems: 'center',
+              cursor: 'pointer',
+              py: 0.5,
+              px: 0.5,
+              borderRadius: 1,
+              userSelect: 'none',
+              '&:hover': {
+                backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.04)',
+              }
+            }}
+            onDoubleClick={() => handleItemDoubleClick(params.row)}
+            title="Double-click to view notes"
+          >
             <CategoryIcon item={params.value} />
-            {params.value}
-          </Box>
-        ),
-      },
-      { 
-        field: 'total_cost', 
-        headerName: 'Cost', 
-        type: 'number', 
+          {params.value}
+        </Box>
+      ),
+    },
+    { 
+      field: 'total_cost', 
+      headerName: 'Cost', 
+      type: 'number', 
         width: 120,
+        headerAlign: 'left',
         renderCell: (params) => (
           <CostCell 
             value={Number(params.value)}
@@ -316,54 +365,56 @@ const ItemsTable: React.FC = React.memo(() => {
             isDark={isDark}
           />
         )
-      },
-      { 
-        field: 'splitters', 
-        headerName: 'Split By', 
-        width: 300,
-        renderCell: (params) => {
-          const splitters = (params.value as string || '').split(',').filter(Boolean);
+    },
+    { 
+      field: 'splitters', 
+      headerName: 'Split By', 
+      width: 300,
+      renderCell: (params) => {
+        const splitters = (params.value as string || '').split(',').filter(Boolean);
           const alreadyPaidPeople = (params.row.already_paid || '').split(',').filter(Boolean);
           
           // Sort splitters alphabetically for consistent positioning
           const sortedSplitters = [...splitters].sort((a, b) => a.trim().toLowerCase().localeCompare(b.trim().toLowerCase()));
           
-          return (
+        return (
             <Box sx={{ py: 1 }}>
-              <Typography variant="body2">{splitters.length} People</Typography>
+            <Typography variant="body2">{splitters.length} People</Typography>
               <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, mt: 0.5 }}>
                 {sortedSplitters.map((name: string) => {
                   const hasAlreadyPaid = alreadyPaidPeople.includes(name.trim());
-                  return (
+                return (
                     <PersonChip 
                       key={name.trim()}
                       name={name}
                       hasStrikethrough={hasAlreadyPaid}
                       isDark={isDark}
-                    />
-                  );
-                })}
-              </Box>
+                  />
+                );
+              })}
             </Box>
-          );
-        }
-      },
-      { 
-        field: 'payers', 
-        headerName: 'Paid By', 
-        width: 120,
-        renderCell: (params) => {
-          const payerName = (params.value as string || '').split(',')[0].trim();
-          if (!payerName) return null;
+          </Box>
+        );
+      }
+    },
+    { 
+      field: 'payers', 
+      headerName: 'Paid By', 
+      width: 150,
+      renderCell: (params) => {
+        const payerName = (params.value as string || '').split(',')[0].trim();
+        if (!payerName) return null;
           
-          return (
-            <Box>
-              <Typography variant="body2">1 Person</Typography>
-              <PersonChip name={payerName} isDark={isDark} />
-            </Box>
-          );
-        }
-      },
+        return (
+            <Box sx={{ py: 1 }}>
+            <Typography variant="body2">1 Person</Typography>
+              <Box sx={{ mt: 0.5 }}>
+                <PersonChip name={payerName} isDark={isDark} />
+              </Box>
+          </Box>
+        );
+      }
+    },
     ];
 
     const balanceColumns: GridColDef<ProcessedRow>[] = people.map(person => {
@@ -372,7 +423,7 @@ const ItemsTable: React.FC = React.memo(() => {
         field: `${normalizedPerson}_balance`,
         headerName: `${person}'s Balance`,
         width: 150,
-        type: 'number',
+      type: 'number',
         renderCell: (params) => {
           const balance = Number(params.value) || 0;
           const currentRowIndex = params.row.id;
@@ -422,8 +473,8 @@ const ItemsTable: React.FC = React.memo(() => {
   if (loading) return <p>Loading items...</p>;
 
   return (
-    <Box sx={{ height: '600px', width: '100%', minWidth: '1400px' }}>
-      <DataGrid 
+    <Box sx={{ height: '100%', width: '100%', minWidth: '1400px' }}>
+      <DataGrid
         rows={processedData.processedRows}
         columns={columns}
         pageSizeOptions={[25, 50, 100]}
@@ -431,7 +482,7 @@ const ItemsTable: React.FC = React.memo(() => {
           pagination: { paginationModel: { pageSize: 100 } },
         }}
         disableRowSelectionOnClick
-        rowHeight={80}
+        rowHeight={100}
         sx={{
           '& .MuiDataGrid-columnHeaders': {
             backgroundColor: 'background.paper',
@@ -441,6 +492,41 @@ const ItemsTable: React.FC = React.memo(() => {
           },
         }}
       />
+      <Dialog
+        open={notesDialog.open}
+        onClose={handleCloseNotesDialog}
+        aria-labelledby="notes-dialog-title"
+        aria-describedby="notes-dialog-description"
+        maxWidth="sm"
+        fullWidth
+      >
+        <DialogTitle id="notes-dialog-title">
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+            <FontAwesomeIcon icon={faQuestionCircle} />
+            <Typography variant="h6" component="span">
+              Notes for "{notesDialog.item}"
+            </Typography>
+          </Box>
+        </DialogTitle>
+        <DialogContent>
+          <Typography 
+            id="notes-dialog-description"
+            variant="body1"
+            sx={{ 
+              mt: 1,
+              whiteSpace: 'pre-wrap',
+              color: 'text.primary'
+            }}
+          >
+            {notesDialog.notes}
+          </Typography>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={handleCloseNotesDialog} variant="contained">
+            Close
+          </Button>
+        </DialogActions>
+      </Dialog>
     </Box>
   );
 });

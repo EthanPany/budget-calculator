@@ -21,7 +21,7 @@ const FileUploadPage: React.FC = () => {
   const handleDemoClick = useCallback(async () => {
     try {
       // Fetch the demo CSV file from the public folder
-      const response = await fetch('/California 2052a19fea8981309ae8df393d4dda1c_all.csv');
+      const response = await fetch('/trip.csv');
       if (!response.ok) {
         throw new Error('Failed to fetch demo CSV file');
       }
