@@ -273,12 +273,23 @@ const ItemsTable: React.FC = React.memo(() => {
         }
       });
 
-      payers.forEach(payer => {
+      // Credit the payer, but only for the amount they actually paid out of pocket
+      if (payers.length > 0) {
+        const payer = payers[0];
         const normalizedPayer = normalizeName(payer);
-        const isAlreadyPaid = alreadyPaidPeople.includes(payer);
-        const credit = isAlreadyPaid ? 0 : cost;
-        runningBalances[normalizedPayer] += credit;
-      });
+        
+        // Calculate total amount already paid by others
+        let totalAlreadyPaid = 0;
+        alreadyPaidPeople.forEach(person => {
+          if (splitters.includes(person)) {
+            totalAlreadyPaid += sharePerPerson;
+          }
+        });
+        
+        // The payer should only be credited for what they actually paid out of pocket
+        const actualAmountPaid = cost - totalAlreadyPaid;
+        runningBalances[normalizedPayer] += actualAmountPaid;
+      }
 
       return {
         id: index,

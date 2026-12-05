@@ -8,7 +8,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const run = () => {
-  const csvFilePath = path.resolve(__dirname, '..', 'California 2052a19fea8981309ae8df393d4dda1c_all.csv');
+  const csvFilePath = path.resolve(__dirname, 'California 2052a19fea8981309ae8df393d4dda1c_all.csv');
   const fileContent = fs.readFileSync(csvFilePath, 'utf8');
 
   Papa.parse<RawItem>(fileContent, {
